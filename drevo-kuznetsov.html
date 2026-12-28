@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Древо Кузнецовых — родословная Арсения Кузнецова</title>
+<style>
+:root{
+  --bg:#f7f4ee;
+  --ink:#1f1c18;
+  --muted:#6f685e;
+  --line:#e3ddd2;
+  --card:#ffffff;
+  --accent:#a45a3a;
+  --accent-soft:#f3e6dd;
+  --ok:#2e7d4f;
+  --ok-bg:#e6f3ea;
+  --wait:#8a5a12;
+  --wait-bg:#fbf0dc;
+  --shadow:0 1px 2px rgba(31,28,24,.06),0 8px 24px rgba(31,28,24,.08);
+  --radius:22px;
+  --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.45;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+.shell{
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 20px 64px;
+}
+.app{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  margin-top:28px;
+}
+.topbar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:16px 22px;
+  border-bottom:1px solid var(--line);
+  background:#fcfaf6;
+}
+.brand{
+  font-family:var(--serif);
+  font-size:20px;letter-spacing:.2px;
+}
+.brand span{color:var(--muted);font-size:13px;font-family:var(--font);margin-left:8px}
+.topbar .spacer{flex:1}
+.search{
+  display:flex;align-items:center;gap:8px;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:7px 14px;min-width:210px;
+}
+.search input{border:0;outline:0;background:transparent;font-size:14px;width:100%;color:var(--ink)}
+.btn-ged{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;color:var(--ink);white-space:nowrap}
+.btn-ged:hover{border-color:var(--accent)}
+.hero{
+  padding:26px 26px 6px;
+}
+.kicker{
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;
+}
+.hero h1{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(26px,4vw,38px);
+  margin:6px 0 6px;
+  line-height:1.1;
+}
+.hero p{margin:0;color:var(--muted);max-width:70ch;font-size:15px}
+.tabs{
+  display:flex;gap:6px;flex-wrap:wrap;
+  padding:18px 22px 0;
+}
+.tab{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:9px 16px;font-size:14px;color:var(--muted);
+}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{padding:18px 22px 26px;display:none}
+.panel.active{display:block}
+/* Веер */
+.fan-wrap{
+  position:relative;
+  background:radial-gradient(120% 120% at 50% 100%,#fff 0%,#f4f0e8 70%);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px 10px 14px;
+  display:flex;justify-content:center;
+  min-height:430px;
+  overflow:hidden;
+}
+.fan-wrap svg{width:100%;max-width:760px;height:auto;display:block}
+.fan-slice{cursor:pointer;transition:opacity .15s,transform .15s;transform-origin:380px 300px}
+.fan-slice:hover{opacity:.82}
+.fan-slice text{pointer-events:none}
+.fan-note{text-align:center;color:var(--muted);font-size:13px;margin:12px 0 0}
+/* Карточки */
+.people-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;
+  margin-top:14px;
+}
+.person-card{
+  display:flex;gap:12px;align-items:center;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:12px;transition:border-color .15s,transform .15s;
+}
+.person-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.avatar{
+  width:44px;height:44px;border-radius:50%;flex:0 0 auto;
+  display:grid;place-items:center;font-weight:700;font-size:15px;
+  background:var(--accent-soft);color:var(--accent);
+}
+.avatar.f{background:#e7eef7;color:#355d8a}
+.person-card .nm{font-weight:600;font-size:14px;line-height:1.2}
+.person-card .meta{font-size:12px;color:var(--muted);margin-top:2px}
+/* Сетка древа */
+.gen{
+  display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));
+  margin-top:14px;
+}
+.gen-label{
+  font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  margin:20px 0 0;font-weight:600;
+}
+.node{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;
+  display:flex;gap:10px;align-items:center;text-align:left;width:100%;
+}
+.node:hover{border-color:var(--accent)}
+.node.empty{
+  border-style:dashed;background:transparent;color:var(--muted);font-size:13px;
+  justify-content:center;cursor:default;
+}
+.node.empty:hover{border-color:var(--line)}
+/* Документы */
+.docs{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.doc{
+  display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:13px 15px;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap;
+}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.wait{background:var(--wait-bg);color:var(--wait)}
+.badge.unverified{background:#f1f0ed;color:#6f685e}
+.hints{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.hip{display:inline-block;font-size:10.5px;line-height:1.5;padding:0 7px;border-radius:999px;white-space:nowrap;border:1px dashed transparent}
+.hip.ok{background:#e6f3ea;color:#2e7d4f;border-color:#8fbfa1}
+.hip.wait{background:#fbf0dc;color:#8a5a12;border-color:#d8a24a}
+.hip.unverified{background:#f1f0ed;color:#6f685e;border-color:#b9b3a8}
+.hints-title{font-size:10px;color:var(--muted);width:100%;margin-bottom:-2px}
+.fan-hint{cursor:pointer}
+.doc .t{font-size:14px;font-weight:600}
+.doc .d{font-size:13px;color:var(--muted);margin-top:2px}
+/* Таймлайн */
+.timeline{position:relative;margin:18px 0 0;padding-left:22px}
+.timeline::before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:1px;background:var(--line)}
+.tl-item{position:relative;margin-bottom:16px}
+.tl-item::before{
+  content:"";position:absolute;left:-20px;top:5px;width:9px;height:9px;border-radius:50%;
+  background:var(--accent);
+}
+.tl-year{font-weight:700;font-size:13px;color:var(--accent)}
+.tl-text{font-size:14px;margin-top:1px}
+.tl-src{font-size:12px;color:var(--muted);margin-top:2px}
+/* Как искать */
+.howto{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:12px;
+}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.step h3{font-size:15px;margin:0 0 6px}
+.step p,.step li{font-size:13.5px;color:#463f36;margin:0 0 6px}
+.step ul{margin:0;padding-left:18px}
+/* Модальное окно карточки */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(31,28,24,.45);display:none;
+  align-items:center;justify-content:center;padding:20px;z-index:50;
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  background:#fff;border-radius:20px;max-width:560px;width:100%;
+  max-height:88vh;overflow:auto;box-shadow:var(--shadow);padding:22px 24px;
+}
+.modal-head{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.modal-head .avatar{width:54px;height:54px;font-size:18px}
+.modal h2{font-family:var(--serif);font-weight:500;font-size:23px;margin:0}
+.modal .sub{color:var(--muted);font-size:13px;margin-top:2px}
+.modal .rows{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:14px 0}
+.modal .rows dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding-top:2px}
+.modal .rows dd{margin:0;font-size:14px}
+.modal h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 0 4px}
+.modal ol{padding-left:18px;margin:0}
+.modal li{font-size:13.5px;color:#463f36;margin-bottom:6px}
+.modal li a{word-break:break-word}
+.close-x{
+  margin-left:auto;border:0;background:#f1ede6;width:34px;height:34px;border-radius:50%;
+  font-size:18px;line-height:1;display:grid;place-items:center;
+}
+.btn-close{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-size:14px;
+}
+.empty-search{padding:14px 4px;color:var(--muted);font-size:14px;display:none}
+.footer{padding:14px 24px 22px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;background:#fcfaf6}
+@media (max-width:720px){
+  .gen{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .search{min-width:150px}
+  .hero{padding:18px 18px 4px}
+  .panel{padding:14px 16px 22px}
+}
+@media print{
+  body{background:#fff}
+  .app{box-shadow:none;border:0;margin:0}
+  .tabs,.search,.topbar .spacer{display:none}
+  .panel{display:block !important;page-break-inside:avoid}
+  .modal-backdrop{display:none !important}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="app" id="app">
+    <div class="topbar">
+      <div class="brand">Family Tree <span>Кузнецовы · Киров — Иркутск</span></div>
+      <div class="spacer"></div>
+      <button class="btn-ged" id="gedBtn" title="Скачать древо в формате GEDCOM 5.5.1">GEDCOM</button>
+      <label class="search" aria-label="Поиск по древу">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6f685e" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Имя или фамилия" autocomplete="off">
+      </label>
+    </div>
+
+    <div class="hero">
+      <div class="kicker">Родословная</div>
+      <h1>Древо Кузнецовых</h1>
+      <p>Десять человек — от Арсения Алексеевича до прапрабабушки из Алтайского края. Каждый факт помечен источником: либо словами владельца древа, либо открытой записью. Пустые клетки — это не пробел в семье, а место, куда мы ещё не дошли с документами.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Разделы">
+      <button class="tab" role="tab" data-tab="fan" aria-selected="true">Веер</button>
+      <button class="tab" role="tab" data-tab="tree" aria-selected="false">Древо</button>
+      <button class="tab" role="tab" data-tab="people" aria-selected="false">Люди</button>
+      <button class="tab" role="tab" data-tab="guess" aria-selected="false">Догадки</button>
+      <button class="tab" role="tab" data-tab="docs" aria-selected="false">Источники</button>
+      <button class="tab" role="tab" data-tab="zags" aria-selected="false">Запросить в архивах и ЗАГС</button>
+      <button class="tab" role="tab" data-tab="time" aria-selected="false">Таймлайн</button>
+      <button class="tab" role="tab" data-tab="how" aria-selected="false">Как искать дальше</button>
+    </div>
+
+    <section class="panel active" id="panel-fan" role="tabpanel" aria-labelledby="tab-fan">
+      <div class="fan-wrap">
+        <svg viewBox="0 0 760 460" role="img" aria-label="Веер поколений семьи Кузнецовых и Бондаренко">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="100%" r="80%">
+              <stop offset="0%" stop-color="#fff" stop-opacity=".9"/>
+              <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect x="0" y="0" width="760" height="460" fill="url(#glow)"/>
+          <g id="fanGroups"></g>
+          <g id="fanRoot">
+            <circle cx="380" cy="400" r="34" fill="#fff" stroke="#e3ddd2"/>
+            <text x="380" y="395" text-anchor="middle" font-size="13" font-weight="700" fill="#1f1c18">АК</text>
+            <text x="380" y="409" text-anchor="middle" font-size="9" fill="#6f685e">Арсений</text>
+            <text x="380" y="420" text-anchor="middle" font-size="8" fill="#6f685e">2003</text>
+          </g>
+          <line x1="120" y1="452" x2="640" y2="452" stroke="#e3ddd2"/>
+          <text x="380" y="448" text-anchor="middle" font-size="10" fill="#8a857c">Нажмите на сектор, чтобы открыть карточку человека</text>
+        </svg>
+      </div>
+      <p class="fan-note">Закрашены только те сектора, о которых есть сведения. Серые пунктирные — прадеды и прабабушки, о которых пока ничего не известно; прапрабабушка Сумина Наталья Степановна (≈1856–1857) — в древе и в списке людей. <b>Под именем на секторе сразу написаны догадки</b> (цвет: зелёный — высокая уверенность, янтарный — средняя, серый — низкая); оранжевый кружок «?» — подсказка при наведении.</p>
+    </section>
+
+    <section class="panel" id="panel-tree" role="tabpanel" aria-labelledby="tab-tree">
+      <p class="gen-label">Поколение 1 · вы</p>
+      <div class="gen" id="gen1"></div>
+      <p class="fan-note" style="text-align:left;margin:0">Пунктирные плашки под именами — догадки: зелёная — высокая уверенность, янтарная — средняя, серая — низкая. Наведи курсор, чтобы увидеть формулировку.</p>
+      <p class="gen-label">Поколение 2 · родители</p>
+      <div class="gen" id="gen2"></div>
+      <p class="gen-label">Поколение 3 · бабушки и дедушки</p>
+      <div class="gen" id="gen3"></div>
+      <p class="gen-label">Поколение 4 · прадеды и прабабушки</p>
+      <div class="gen" id="gen4"></div>
+      <p class="gen-label">Поколение 5 · прапрабабушка</p>
+      <div class="gen" id="gen5"></div>
+    </section>
+
+    <section class="panel" id="panel-people" role="tabpanel" aria-labelledby="tab-people">
+      <p class="empty-search" id="noRes">Никого не нашли. Попробуйте часть фамилии.</p>
+      <div class="people-grid" id="peopleGrid"></div>
+    </section>
+
+    <section class="panel" id="panel-guess" role="tabpanel" aria-labelledby="tab-guess">
+      <p class="fan-note" style="text-align:left;margin:0 0 10px">Это не факты, а <b>догадки</b> — выводы по косвенным признакам. Каждую нужно подтвердить документом; если догадка не подтвердится — удаляем.</p>
+      <div class="docs" id="guessList"></div>
+    </section>
+
+    <section class="panel" id="panel-docs" role="tabpanel" aria-labelledby="tab-docs">
+      <div class="docs" id="docsList"></div>
+    </section>
+
+    <section class="panel" id="panel-zags" role="tabpanel" aria-labelledby="tab-zags">
+      <p class="fan-note" style="text-align:left;margin:0 0 10px">Конкретные запросы, которые закроют дыры в древе. Открытый поиск эти данные не отдаёт — их достают только так. Каждый пункт: что просить, где, зачем.</p>
+      <div class="docs" id="zagsList"></div>
+    </section>
+
+    <section class="panel" id="panel-time" role="tabpanel" aria-labelledby="tab-time">
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section class="panel" id="panel-how" role="tabpanel" aria-labelledby="tab-how">
+      <div class="howto">
+        <div class="step">
+          <h3>1. Свидетельства о рождении — якорь</h3>
+          <p>Точная дата и место рождения, ФИО родителей. Это единственное, что нельзя найти в открытом поиске: данные ЗАГС закрыты. Копии можно получить в ЗАГС по месту регистрации или через Госуслуги (повторное свидетельство).</p>
+          <ul>
+            <li>Свидетельства Арсения, родителей, бабушек и деда.</li>
+            <li>Свидетельства о браке родителей — там фамилия матери до брака.</li>
+          </ul>
+        </div>
+        <div class="step">
+          <h3>2. Метрики и переписи — до 1918 года</h3>
+          <p>Родители и бабушки с дедом жили уже в XX веке; их родителей (прадедов) ищем в метрических книгах и исповедных ведомостях.</p>
+          <ul>
+            <li><b>Киров/Вятка:</b> ЦГАКО, база «Метрические книги» (1749–1918) — <a href="https://cgako.ru/base/met.php" rel="noopener">cgako.ru</a></li>
+            <li><b>Иркутск:</b> ГАИО, Единая архивная информационная система, фонд 50 «Иркутская духовная консистория» — <a href="https://ais.xn--80afqy.xn--p1ai/" rel="noopener">ЕАИС ГАИО</a></li>
+            <li><b>Алтай / Бажино:</b> упразднённый посёлок Залесовского района (основан в 1827, в 1928 — 249 хозяйств, входил в Барнаульский округ Сибирского края). Метрики — в Государственном архиве Алтайского края (Барнаул).</li>
+            <li>Генеалогический форум ВГД — <a href="https://forum.vgd.ru/" rel="noopener">forum.vgd.ru</a></li>
+          </ul>
+        </div>
+        <div class="step">
+          <h3>3. Военные документы — самый быстрый прорыв</h3>
+          <p>Если прадед родился до 1927 года, он мог служить в ВОВ: карточки с датой и местом рождения, адресом семьи и названием органа.</p>
+          <ul>
+            <li><a href="https://pamyat-naroda.ru/" rel="noopener">Память народа</a></li>
+            <li><a href="https://obd-memorial.ru/" rel="noopener">ОБД «Мемориал»</a></li>
+            <li><a href="https://podvignaroda.ru/" rel="noopener">Подвиг народа</a></li>
+          </ul>
+        </div>
+        <div class="step">
+          <h3>4. Что нужно, чтобы двинуться</h3>
+          <p>Без этих данных поиск в базах невозможен — фамилия «Кузнецов» в Кировской области даст сотни совпадающих записей.</p>
+          <ul>
+            <li>Отчество и год рождения <b>Виталия Кузнецова</b> (дед по отцу) и девичья фамилия <b>Татьяны Ивановны</b>.</li>
+            <li>Где и когда родилась <b>Галина Викторовна</b>: по паспорту 01.01.1957, по семье — 27 декабря (вероятно, 27.12.1956).</li>
+            <li>Год и место рождения <b>Нехорошева Виктора Васильевича</b>, год смерти Анны Никитичны, где жили в Иркутске.</li>
+            <li>Откуда родом <b>Николай</b> — отец Евгения Николаевича; имена его родителей.</li>
+            <li>В какой именно ЗАГС/село относились рождения 1976 и 1978 годов.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      Источники: родственники (Переданные данные владельца древа, 28.12.2026) и открытые реестры на 28.12.2026. Фамилия совпадает — значит «кандидат», а не «тот самый», пока не подтверждено документом.
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalName">
+  <div class="modal" id="modal">
+    <div class="modal-head">
+      <div class="avatar" id="modalAvatar">АК</div>
+      <div>
+        <h2 id="modalName">—</h2>
+        <div class="sub" id="modalSub">—</div>
+      </div>
+      <button class="close-x" id="modalClose" aria-label="Закрыть карточку">×</button>
+    </div>
+    <dl class="rows" id="modalRows"></dl>
+    <h4>Источники и подтверждение</h4>
+    <ol id="modalSources"></ol>
+    <h4>Догадки по этому человеку (не факты)</h4>
+    <ul id="modalGuesses" style="margin:0 0 12px;padding-left:18px;font-size:13.5px;color:#463f36"></ul>
+    <h4>Что ещё нужно найти</h4>
+    <p style="font-size:13.5px;color:#463f36;margin:0 0 14px" id="modalTodo"></p>
+    <button class="btn-close" id="modalClose2">Закрыть</button>
+  </div>
+</div>
+
+<script>
+/* ------------------------------------------------------------------
+   Данные. Каждый факт имеет поле src: либо 'family' (передано
+   владельцем древа), либо 'open' (открытый реестр), либо 'pending'.
+   confidence: confirmed | family | candidate | pending
+------------------------------------------------------------------ */
+const people = {
+  arseniy: {
+    id:'arseniy', name:'Кузнецов Арсений Алексеевич',
+    short:'Арсений Кузнецов', sex:'m',
+    birth:'09.04.2003', birthPlace:'г. Киров, Кировская обл.',
+    role:'Владелец древа',
+    children:[], parents:['aleksey','marina'],
+    facts:[
+      {label:'Дата рождения', value:'9 апреля 2003', src:'family', confidence:'family'},
+      {label:'Место рождения', value:'г. Киров, Кировская область', src:'family', confidence:'family'},
+      {label:'Отец', value:'Кузнецов Алексей Витальевич (1976)', src:'family', confidence:'family'},
+      {label:'Мать', value:'Кузнецова Марина Евгеньевна (1978)', src:'family', confidence:'family'}
+    ],
+    sources:['Слова владельца древа, 28.12.2026.'],
+    todo:'Точный адрес регистрации рождения (какой ЗАГС) — для запроса повторного свидетельства.'
+  },
+  aleksey: {
+    id:'aleksey', name:'Кузнецов Алексей Витальевич',
+    short:'Алексей Кузнецов', sex:'m',
+    birth:'12.09.1976', birthPlace:'г. Киров (по словам владельца древа)',
+    role:'Отец',
+    children:['arseniy'], parents:['vitaliy','tatyana'], spouse:'marina',
+    facts:[
+      {label:'Дата рождения', value:'12 сентября 1976', src:'family', confidence:'family'},
+      {label:'Место рождения', value:'г. Киров (владелец древа: «вроде бы»)', src:'family', confidence:'family'},
+      {label:'Мать', value:'Кузнецова Татьяна Ивановна', src:'family', confidence:'family'},
+      {label:'Супруга', value:'Кузнецова (Бондаренко) Марина Евгеньевна (1978)', src:'family', confidence:'family'}
+    ],
+    sources:['Слова владельца древа, 28.12.2026.'],
+    todo:'Актовая запись о рождении 1976 года в Кирове — место работы и профессия по трудовой книжке.'
+  },
+  marina: {
+    id:'marina', name:'Кузнецова (Бондаренко) Марина Евгеньевна',
+    short:'Марина Кузнецова', sex:'f',
+    birth:'09.02.1978', birthPlace:'г. Иркутск',
+    role:'Мать',
+    children:['arseniy'], parents:['evgeniy','galina'], spouse:'aleksey',
+    facts:[
+      {label:'Дата рождения', value:'9 февраля 1978', src:'family', confidence:'family'},
+      {label:'Место рождения', value:'г. Иркутск', src:'family', confidence:'family'},
+      {label:'Отец', value:'Бондаренко Евгений Николаевич', src:'family', confidence:'family'},
+      {label:'Мать', value:'Бондаренко Галина Викторовна', src:'family', confidence:'family'}
+    ],
+    sources:['Слова владельца древа, 28.12.2026.'],
+    todo:'Актовая запись о рождении 1978 года в Иркутске; свидетельство о браке — там фамилия до брака.'
+  },
+  tatyana: {
+    id:'tatyana', name:'Кузнецова Татьяна Ивановна',
+    short:'Татьяна Кузнецова', sex:'f',
+    birth:'неизвестно', birthPlace:'Кировская обл. (предположительно)',
+    role:'Бабушка по отцу',
+    children:['aleksey'], parents:[],
+    facts:[
+      {label:'Имя и отчество', value:'Татьяна Ивановна', src:'family', confidence:'family'},
+      {label:'Брак', value:'Кузнецова (фамилия в браке)', src:'family', confidence:'family'},
+      {label:'Девичья фамилия', value:'не установлена', src:'pending', confidence:'pending'}
+    ],
+    sources:['Слова владельца древа, 28.12.2026. В открытых реестрах совпадений по ФИО без дат много; ни одно не подтверждено как эта Татьяна Ивановна.'],
+    todo:'Девичья фамилия (её родители — семья Ивановых), год и место рождения.'
+  },
+  vitaliy: {
+    id:'vitaliy', name:'Кузнецов Виталий (отчество неизвестно)',
+    short:'Виталий Кузнецов', sex:'m',
+    birth:'неизвестно', birthPlace:'неизвестно',
+    role:'Дедушка по отцу',
+    children:['aleksey'], parents:[], spouse:'tatyana',
+    facts:[
+      {label:'Имя', value:'Виталий — подтверждено владельцем древа (28.12.2026)', src:'family', confidence:'family'},
+      {label:'Отчество', value:'не установлено', src:'pending', confidence:'pending'},
+      {label:'Год и место рождения', value:'не указаны', src:'pending', confidence:'pending'},
+      {label:'Брак', value:'предположительно супруг Кузнецовой Татьяны Ивановны', src:'family', confidence:'candidate'}
+    ],
+    sources:['Слова владельца древа, 28.12.2026 (подтвердил имя деда по отцу).'],
+    todo:'Отчество, год и место рождения; где жил и работал; был ли на войне (если старше 1927 г.р. — искать в Памяти народа по ФИО).'
+  },
+  evgeniy: {
+    id:'evgeniy', name:'Бондаренко Евгений Николаевич',
+    short:'Евгений Бондаренко', sex:'m',
+    birth:'07.03.1954', birthPlace:'г. Темрюк, Краснодарский край',
+role:'Дедушка по матери',
+    children:['marina'], parents:[], spouse:'galina',
+    facts:[
+      {label:'Дата рождения', value:'7 марта 1954', src:'family', confidence:'family'},
+      {label:'Место рождения', value:'г. Темрюк, Краснодарский край', src:'family', confidence:'family'},
+      {label:'Жил', value:'г. Лабинск, Краснодарский край (часть жизни), позднее — Иркутск', src:'family', confidence:'family'},
+      {label:'Сестра', value:'Екатерина', src:'family', confidence:'family'},
+      {label:'Профиль ВКонтакте (соцсеть, самозапись)', value:'Евгений Бондаренко, 07.03.1954, Темрюк; сестра Екатерина; ПТУ №14 Лабинск 1969–1971. Совпадает по 4 признакам — кандидат с высокой уверенностью, не документ.', src:'open', confidence:'candidate'}
+    ],
+    sources:['Слова владельца древа, 28.12.2026. ВКонтакте vk.ru/id300817205 (самозапись): 07.03.1954, Темрюк, сестра Екатерина, ПТУ №14 Лабинск — совпадает по дате, месту, сестре и училищу.'],
+    todo:'Отчество и год рождения отца (Николая); где и когда жил в Иркутске; где похоронен.'
+  },
+  galina: {
+    id:'galina', name:'Бондаренко (Нехорошева?) Галина Викторовна',
+    short:'Галина Бондаренко', sex:'f',
+    birth:'01.01.1957', birthPlace:'не установлено (вероятно, Алтайский край — уточнить)',
+    role:'Бабушка по матери',
+    children:['marina'], parents:['viktor','anna'],
+    facts:[
+      {label:'Дата рождения (по паспорту)', value:'1 января 1957', src:'family', confidence:'family'},
+      {label:'По семейной памяти', value:'27 декабря — вероятно, 27.12.1956 (паспорт мог округлить дату до 1 января)', src:'family', confidence:'candidate'},
+      {label:'Отец', value:'Нехорошев Виктор Васильевич', src:'family', confidence:'family'},
+      {label:'Мать', value:'Сумина Анна Никитична (1923)', src:'family', confidence:'family'},
+      {label:'Девичья фамилия', value:'по отцу — Нехорошева; официально не подтверждена', src:'inference', confidence:'candidate'},
+      {label:'Брак', value:'Бондаренко (фамилия в браке)', src:'family', confidence:'family'}
+    ],
+    sources:['Слова владельца древа, 28.12.2026. Тёзки в открытых источниках не относятся к семье без подтверждения.'],
+    todo:'Свидетельство о рождении: настоящая фамилия, дата и место рождения; где вышла замуж за Евгения Николаевича.'
+  },
+  viktor: {
+    id:'viktor', name:'Нехорошев Виктор Васильевич',
+    short:'Виктор Нехорошев', sex:'m',
+    birth:'неизвестно', birthPlace:'неизвестно',
+    role:'Прадедушка · отец Галины Викторовны',
+    children:['galina'], parents:[],
+    facts:[
+      {label:'Имя и отчество', value:'Виктор Васильевич', src:'family', confidence:'family'},
+      {label:'Год и место рождения', value:'неизвестны', src:'pending', confidence:'pending'},
+      {label:'Дочь', value:'Галина Викторовна (по отчеству подтверждается имя Виктор)', src:'family', confidence:'family'}
+    ],
+    sources:['Слова владельца древа, 28.12.2026. В открытом поиске — только тёзки (захоронение в Подольске 1929–2004; КФХ в Волгоградской обл.), привязки к семье нет.'],
+    todo:'Год и место рождения; был ли на войне (если 1900–1927 г.р. — проверить Память народа по «Нехорошев Виктор Васильевич»).'
+  },
+  anna: {
+    id:'anna', name:'Сумина Анна Никитична',
+    short:'Анна Сумина', sex:'f',
+    birth:'15.02.1923', birthPlace:'Алтайский край, село Бажино',
+    role:'Прабабушка · мать Галины Викторовны',
+    children:['galina'], parents:['natalia'],
+    facts:[
+      {label:'Дата рождения', value:'15 февраля 1923', src:'family', confidence:'family'},
+      {label:'Место рождения', value:'Алтайский край, село Бажино (Залесовский район; посёлок упразднён в 1987)', src:'family', confidence:'family'},
+      {label:'Отец (по отчеству)', value:'Никита — только имя, из отчества', src:'inference', confidence:'candidate'},
+      {label:'Мать', value:'Сумина Наталья Степановна (≈1856–1857)', src:'family', confidence:'family'}
+    ],
+    sources:['Слова владельца древа, 28.12.2026. О селе Бажино: Википедия — основан в 1827, в 1928 г. 249 хозяйств, центр Бажинского сельсовета Залесовского района Барнаульского округа Сибирского края, исключён из учётных данных в 1987 г.'],
+    todo:'Свидетельство о рождении 1923 г. (ЗАГС/архив Алтайского края); когда переехала; дата смерти.'
+  },
+  natalia: {
+    id:'natalia', name:'Сумина Наталья Степановна',
+    short:'Наталья Сумина', sex:'f',
+    birth:'ок. 1856–1857', birthPlace:'неизвестно',
+    role:'Прапрабабушка · мать Анны Никитичны',
+    children:['anna'], parents:[],
+    facts:[
+      {label:'Годы жизни (расчёт)', value:'в 1962 году ей было 105 лет → родилась около 1856–1857', src:'family', confidence:'candidate'},
+      {label:'Дочь', value:'Сумина Анна Никитична (15.02.1923)', src:'family', confidence:'family'},
+      {label:'Место жизни', value:'вероятно, Алтайский край (село Бажино Залесовского района)', src:'inference', confidence:'candidate'},
+      {label:'Точные даты', value:'нужны документы', src:'pending', confidence:'pending'}
+    ],
+    sources:['Слова владельца древа, 28.12.2026 (со слов родных; «если не ошибаемся»). Даты — расчёт из возраста, без документа.'],
+    todo:'Точные даты рождения и смерти; девичья фамилия; где жила в Залесовском районе.'
+  },
+  /* --- Новые люди из письма бабушки (по маме), 28.12.2026 --- */
+  tamara: {
+    id:'tamara', name:'Бондаренко (Голубева) Тамара Васильевна',
+    short:'Тамара Бондаренко', sex:'f',
+    birth:'20.10.1927', birthPlace:'Московская обл. (по словам родных; сама говорила — Пруссия, что записано в документах — никто не знает)',
+    role:'Бабушка по матери · супруга Николая Ефимовича',
+    children:['evgeniy'], parents:['vasiliy','polina'],
+    facts:[
+      {label:'Дата рождения', value:'20 октября 1927', src:'family', confidence:'family'},
+      {label:'Место рождения', value:'Московская область (родные помнят); сама говорила «родилась в Пруссии» — что в документах, никто не знает', src:'family', confidence:'candidate'},
+      {label:'Отец', value:'Голубев Василий', src:'family', confidence:'family'},
+      {label:'Мать', value:'Голубева Полина', src:'family', confidence:'family'},
+      {label:'Жили', value:'Московская область, село Николо-Урюпино или с. Поздняково', src:'family', confidence:'family'},
+      {label:'Супруг', value:'Бондаренко Николай Ефимович (17.08.1926, Сумская обл.)', src:'family', confidence:'family'}
+    ],
+    sources:['Письмо бабушки (по маме), 28.12.2026.'],
+    todo:'Свидетельство о рождении 1927 г.: настоящая запись (Пруссия или Московская обл.); где именно — Николо-Урюпино или Поздняково.'
+  },
+  nikolay: {
+    id:'nikolay', name:'Бондаренко Николай Ефимович',
+    short:'Николай Бондаренко', sex:'m',
+    birth:'17.08.1926', birthPlace:'Сумская область, Украина',
+    role:'Дед по матери · отец Евгения Николаевича',
+    children:['evgeniy'], parents:[], spouse:'tamara',
+    facts:[
+      {label:'Дата рождения', value:'17 августа 1926', src:'family', confidence:'family'},
+      {label:'Место рождения', value:'Сумская область, Украина', src:'family', confidence:'family'},
+      {label:'Супруга', value:'Бондаренко (Голубева) Тамара Васильевна (20.10.1927)', src:'family', confidence:'family'},
+      {label:'Сын', value:'Бондаренко Евгений Николаевич (07.03.1954)', src:'family', confidence:'family'},
+      {label:'Отчество', value:'Ефимович — теперь известно из письма бабушки (раньше было «Николаевич» только по отчеству сына)', src:'family', confidence:'family'}
+    ],
+    sources:['Письмо бабушки (по маме), 28.12.2026.'],
+    todo:'Свидетельство о рождении 1926 г. (Сумская обл.); где жил в Темрюке/Лабинске; дата смерти.'
+  },
+  polina: {
+    id:'polina', name:'Голубева Полина',
+    short:'Полина Голубева', sex:'f',
+    birth:'неизвестно', birthPlace:'Московская обл. (предположительно)',
+    role:'Прабабушка по матери · мать Тамары Васильевны',
+    children:['tamara'], parents:[], spouse:'vasiliy',
+    facts:[
+      {label:'Имя', value:'Полина — из письма бабушки', src:'family', confidence:'family'},
+      {label:'Муж', value:'Голубев Василий', src:'family', confidence:'family'},
+      {label:'Дочь', value:'Тамара Васильевна (20.10.1927)', src:'family', confidence:'family'},
+      {label:'Жили', value:'Московская обл., с. Николо-Урюпино или с. Поздняково', src:'family', confidence:'family'}
+    ],
+    sources:['Письмо бабушки (по маме), 28.12.2026.'],
+    todo:'Девичья фамилия, год и место рождения; запись о браке с Василием.'
+  },
+  vasiliy: {
+    id:'vasiliy', name:'Голубев Василий',
+    short:'Василий Голубев', sex:'m',
+    birth:'неизвестно', birthPlace:'Московская обл. (предположительно)',
+    role:'Прадедушка по матери · отец Тамары Васильевны',
+    children:['tamara'], parents:[], spouse:'polina',
+    facts:[
+      {label:'Имя', value:'Василий — из письма бабушки', src:'family', confidence:'family'},
+      {label:'Жена', value:'Голубева Полина', src:'family', confidence:'family'},
+      {label:'Дочь', value:'Тамара Васильевна (20.10.1927)', src:'family', confidence:'family'},
+      {label:'Жили', value:'Московская обл., с. Николо-Урюпино или с. Поздняково', src:'family', confidence:'family'}
+    ],
+    sources:['Письмо бабушки (по маме), 28.12.2026.'],
+    todo:'Год и место рождения; отчество; запись о браке.'
+  },
+  sumin_nikita: {
+    id:'sumin_nikita', name:'Сумин Никита Дмитриевич',
+    short:'Никита Сумин', sex:'m',
+    birth:'неизвестно', birthPlace:'с. Бажино, Алтайский край (предположительно)',
+    role:'Прапрадедушка · отец Анны Никитичны (дедушка по матери бабушки)',
+    children:['anna','sumin_nikolay','sumin_roman','sumin_anisim'], parents:[],
+    facts:[
+      {label:'Имя и отчество', value:'Никита Дмитриевич — из письма бабушки', src:'family', confidence:'family'},
+      {label:'Дочь', value:'Сумина Анна Никитична (15.02.1923, с. Бажино)', src:'family', confidence:'family'},
+      {label:'Сыновья', value:'Николай Никитович (1914), Роман Никитович (18.02.1921), Анисим Никитович (1918) — все с. Бажино', src:'family', confidence:'family'}
+    ],
+    sources:['Письмо бабушки (по маме), 28.12.2026.'],
+    todo:'Год и место рождения; отчество отца (Дмитриевич → отец Дмитрий); запись о браке с Натальей Степановной.'
+  },
+  sumin_nikolay: {
+    id:'sumin_nikolay', name:'Сумин Николай Никитович',
+    short:'Николай Сумин', sex:'m',
+    birth:'1914', birthPlace:'с. Бажино, Алтайский край',
+    role:'Брат бабушки по матери · брат Анны Никитичны',
+    children:[], parents:['sumin_nikita','natalia'],
+    facts:[
+      {label:'Дата рождения', value:'1914', src:'family', confidence:'family'},
+      {label:'Место рождения', value:'с. Бажино, Алтайский край', src:'family', confidence:'family'},
+      {label:'Отец', value:'Сумин Никита Дмитриевич', src:'family', confidence:'family'},
+      {label:'Мать', value:'Сумина Наталья Степановна', src:'family', confidence:'family'}
+    ],
+    sources:['Письмо бабушки (по маме), 28.12.2026.'],
+    todo:'Метрика 1914 г. (ГААК); был ли на ВОВ (Память народа по «Сумин Николай Никитович 1914»).'
+  },
+  sumin_roman: {
+    id:'sumin_roman', name:'Сумин Роман Никитович',
+    short:'Роман Сумин', sex:'m',
+    birth:'18.02.1921', birthPlace:'с. Бажино, Алтайский край',
+    role:'Брат бабушки по матери · брат Анны Никитичны',
+    children:[], parents:['sumin_nikita','natalia'],
+    facts:[
+      {label:'Дата рождения', value:'18 февраля 1921', src:'family', confidence:'family'},
+      {label:'Место рождения', value:'с. Бажино, Алтайский край', src:'family', confidence:'family'},
+      {label:'Отец', value:'Сумин Никита Дмитриевич', src:'family', confidence:'family'},
+      {label:'Мать', value:'Сумина Наталья Степановна', src:'family', confidence:'family'}
+    ],
+    sources:['Письмо бабушки (по маме), 28.12.2026.'],
+    todo:'Метрика 1921 г. (ГААК); участие в ВОВ.'
+  },
+  sumin_anisim: {
+    id:'sumin_anisim', name:'Сумин Анисим Никитович',
+    short:'Анисим Сумин', sex:'m',
+    birth:'1918', birthPlace:'с. Бажино, Алтайский край',
+    role:'Брат бабушки по матери · брат Анны Никитичны',
+    children:[], parents:['sumin_nikita','natalia'],
+    facts:[
+      {label:'Дата рождения', value:'1918', src:'family', confidence:'family'},
+      {label:'Место рождения', value:'с. Бажино, Алтайский край', src:'family', confidence:'family'},
+      {label:'Отец', value:'Сумин Никита Дмитриевич', src:'family', confidence:'family'},
+      {label:'Мать', value:'Сумина Наталья Степановна', src:'family', confidence:'family'}
+    ],
+    sources:['Письмо бабушки (по маме), 28.12.2026.'],
+    todo:'Метрика 1918 г. (ГААК); участие в ВОВ.'
+  },
+  sumina_nina: {
+    id:'sumina_nina', name:'Прима (Сумина) Нина Александровна',
+    short:'Нина Прима', sex:'f',
+    birth:'28.10.1949', birthPlace:'с. Бажино, Алтайский край',
+    role:'Сестра бабушки по матери · дочь Александра (не Виктора)',
+    children:[], parents:['sumin_aleksandr'],
+    facts:[
+      {label:'Дата рождения', value:'28 октября 1949', src:'family', confidence:'family'},
+      {label:'Место рождения', value:'с. Бажино, Алтайский край', src:'family', confidence:'family'},
+      {label:'Отец', value:'Сумина Александра (отчество неизвестно) — не Виктор', src:'family', confidence:'candidate'},
+      {label:'Фамилия в браке', value:'Прима', src:'family', confidence:'family'}
+    ],
+    sources:['Письмо бабушки (по маме), 28.12.2026.'],
+    todo:'Отчество и год рождения отца Александра; запись о браке (фамилия Прима).'
+  },
+  sumina_nadezhda: {
+    id:'sumina_nadezhda', name:'Симоне (Сумина) Надежда Викторовна',
+    short:'Надежда Симоне', sex:'f',
+    birth:'21.01.1958', birthPlace:'с. Бажино, Алтайский край',
+    role:'Сестра бабушки по матери · дочь Виктора Васильевича',
+    children:[], parents:['viktor','anna'],
+    facts:[
+      {label:'Дата рождения', value:'21 января 1958', src:'family', confidence:'family'},
+      {label:'Место рождения', value:'с. Бажино, Алтайский край', src:'family', confidence:'family'},
+      {label:'Отец', value:'Нехорошев Виктор Васильевич (по отчеству Викторовна)', src:'family', confidence:'candidate'},
+      {label:'Мать', value:'Сумина Анна Никитична', src:'family', confidence:'family'},
+      {label:'Фамилия в браке', value:'Симоне', src:'family', confidence:'family'}
+    ],
+    sources:['Письмо бабушки (по маме), 28.12.2026.'],
+    todo:'Подтвердить, что отец — именно Виктор Васильевич (а не другой Виктор); запись о рождении 1958 г.'
+  },
+  ekaterina: {
+    id:'ekaterina', name:'Сергеева (Бондаренко) Екатерина Николаевна',
+    short:'Екатерина Сергеева', sex:'f',
+    birth:'29.12.1959', birthPlace:'ст. Вознесенская, Лабинский район, Краснодарский край',
+    role:'Дедушкина сестра · сестра Николая Ефимовича (по письму бабушки)',
+    children:[], parents:['nikolay_efim'],
+    facts:[
+      {label:'Дата рождения', value:'29 декабря 1959', src:'family', confidence:'family'},
+      {label:'Место рождения', value:'ст. Вознесенская, Лабинский район, Краснодарский край', src:'family', confidence:'family'},
+      {label:'Отец', value:'Бондаренко Николай Ефимович (по отчеству Николаевна)', src:'family', confidence:'candidate'},
+      {label:'Фамилия в браке', value:'Сергеева', src:'family', confidence:'family'}
+    ],
+    sources:['Письмо бабушки (по маме), 28.12.2026.'],
+    todo:'Подтвердить, что отец — Николай Ефимович (а не другой Николай); запись о рождении 1959 г. (ЗАГС Лабинска).'
+  }
+};
+const generation = {
+  arseniy:1, aleksey:2, marina:2, tatyana:3, vitaliy:3, evgeniy:3, galina:3,
+  viktor:4, anna:4, natalia:5, tamara:3, nikolay:3, polina:4, vasiliy:4,
+  sumin_nikita:5, sumin_nikolay:5, sumin_roman:5, sumin_anisim:5,
+  sumina_nina:5, sumina_nadezhda:5, ekaterina:4
+};
+
+/* Догадки. Это НЕ факты: выводы по косвенным признакам.
+   level: высокая | средняя | низкая. ids — к каким людям относится. */
+const hypotheses = [
+  {ids:['galina'], level:'высокая', badge:'ok',
+   title:'Девичья фамилия Галины Викторовны — Нехорошева.',
+   base:'Отчество «Викторовна» совпадает с именем отца — Нехорошев Виктор Васильевич. Похоже, что она его родная дочь и до брака носила фамилию Нехорошева.',
+   check:'Свидетельство о рождении Галины Викторовны (или запись акта в ЗАГС).'},
+  {ids:['galina'], level:'средняя', badge:'wait',
+   title:'Настоящая дата рождения — 27 декабря 1956, а 1 января 1957 — дата регистрации.',
+   base:'Родные помнят «27 декабря», в паспорте стоит «1 января». Если бы она родилась 27.12.1957, в паспорте был бы уже 1958 год. Значит, вероятнее 27.12.1956, а запись оформили 1 января.',
+   check:'Запись акта о рождении: в ней отдельно стоят дата рождения и дата регистрации.'},
+  {ids:['natalia','anna'], level:'средняя', badge:'wait',
+   title:'Наталья Степановна родилась в 1856–1857 годах и жила в Залесовском районе Алтайского края.',
+   base:'«В 1962 году ей было 105 лет» → 1856/1857 г. р. Её дочь Анна родилась в с. Бажино (бывшая Залесовская волость Барнаульского уезда) — значит, семья жила там.',
+   check:'Точная дата смерти; перепись 1916 г. по д. Бажино.'},
+  {ids:['anna'], level:'средняя', badge:'wait',
+   title:'Метрика о рождении Анны Никитичны — в Николаевской церкви с. Тундриха (самостоятельный приход с 1910 г.) или в Троицком храме с. Залесово.',
+   base:'По drevo-info.ru Троицкий храм с. Залесово (1897–1900) включал д. Бажина; в 1910 г. Тундриха образовала отдельный приход (деревянная Николаевская церковь, закрыта в 1930-х).',
+   check:'Госархив Алтайского края (Барнаул): метрические книги за 1923 год по Залесовскому району.'},
+  {ids:['anna','natalia'], level:'низкая', badge:'unverified',
+   title:'Сумины могли быть учтены в сельскохозяйственной переписи 1916 г. по д. Бажино.',
+   base:'В переписи 1916 г. по Залесовской волости Бажино — 142 домохозяина (форум ВГД). Если Наталья Степановна тогда уже жила там, семью можно найти пофамильно.',
+   check:'Перепись 1916 г., Барнаульский уезд, Залесовская волость, д. Бажино (ГАТО / ГААК).'},
+  {ids:['galina'], level:'низкая', badge:'unverified',
+   title:'В Иркутске есть Нехорошев Алексей Викторович (ИП, ИНН 381007642368) — возможно, брат Галины Викторовны.',
+   base:'Совпадает отчество (отец — Виктор) и регион, где позже жила семья (Марина родилась в Иркутске в 1978 г.). Это только совпадение имени и места.',
+   check:'Спросить у родных, был ли у бабушки брат Алексей; запросить документы.'},
+  {ids:['viktor'], level:'низкая', badge:'unverified',
+   title:'Нехорошев Виктор Васильевич мог быть участником ВОВ, но точного совпадения в «Памяти народа» нет.',
+   base:'Если он родился до 1927 года. Найден только Нехорошев Виктор Иванович (1912, Московская обл.) — не совпадает по отчеству.',
+   check:'Уточнить год рождения Виктора Васильевича и проверить по pamyat-naroda.ru.'},
+  {ids:['evgeniy','galina'], level:'низкая', badge:'unverified',
+   title:'Брак Евгения Николаевича и Галины Викторовны и переезд в Иркутск — между 1957 и 1978 годами.',
+   base:'Галина родилась в 1957-м (по паспорту), дочь Марина — в Иркутске в 1978-м; дед жил в Темрюке и Лабинске.',
+   check:'Свидетельство о браке; адрес в Иркутске.'},
+  {ids:['vitaliy','tatyana','aleksey'], level:'средняя', badge:'wait',
+   title:'Виталий Кузнецов и Татьяна Ивановна поженились до 1976 года и жили в Кирове (или рядом).',
+   base:'Их сын Алексей родился в Кирове в 1976 г. Место рождения Алексея владелец древа назвал «вроде бы Киров».',
+   check:'Запись о рождении Алексея и запись о браке его родителей.'},
+  {ids:['viktor'], level:'средняя', badge:'wait',
+   title:'Нехорошевы жили в Залесовском районе Алтайского края — вероятно, там же родился Виктор Васильевич.',
+   base:'В Книге памяти Алтайского края: Нехорошев Гавриил Антонович, 1912 г.р., с. Думчево Залесовского района, призван Залесовским РВК в июне 1941, сержант, пропал без вести в феврале 1942. Думчево — тот же Залесовский район, что и Бажино, откуда Анна Сумина.',
+   check:'Метрики приходов Залесовского района за 1920-е; уточнить место рождения Виктора Васильевича у родных.'},
+  {ids:['viktor'], level:'низкая', badge:'unverified',
+   title:'Возможно, старший брат Виктора Васильевича — Нехорошев Андрей Васильевич (1917), Алтайская губерния.',
+   base:'Открытый список: Андрей Васильевич Нехорошев, 1917 г.р., Алтайская губ., член колхоза им. Блюхера, с. Голубцово, арестован 16.11.1937, 8 лет, реабилитирован 26.04.1961. Совпадает только отчество.',
+   check:'Состав семьи в документах о рождении/репрессиях.'},
+  {ids:['anna','natalia'], level:'низкая', badge:'unverified',
+   title:'Сумины из Алтайского края могли пройти раскулачивание 1930 г.',
+   base:'Открытый список: Сумин Дмитрий Елизарович (1923) и Сумин Иван Лукич (1930), Алтайский край, «кулаки», спецпоселение в Томской обл. (источник: УВД Томской обл.). Родство не доказано.',
+   check:'Похозяйственные книги и архивные дела по Залесовскому району.'},
+  {ids:['natalia'], level:'низкая', badge:'unverified',
+   title:'Однофамилица на Familio: Сумина Наталья Степановна, 1849 г.р., д. Орлово (отец Степан Михайлович, муж Сумин Василий Яковлевич 1848 г.р.).',
+   base:'Совпадают имя и отчество, но год рождения 1849 расходится с расчётом ≈1856–1857 — это другой человек либо ошибка в возрасте.',
+   check:'Сверить дату рождения по метрической записи.'},
+  {ids:['evgeniy'], level:'высокая', badge:'ok',
+   title:'Профиль ВКонтакте «Евгений Бондаренко, 07.03.1954, Темрюк» — почти наверняка наш дед: совпадает дата, место, сестра Екатерина и ПТУ №14 Лабинск.',
+   base:'Самозапись в ВК (vk.ru/id300817205): день рождения 7 марта 1954, город Темрюк, братья/сёстры — Екатерина, образование «Профессиональное училище №14 Лабинск 1969–1971». Совпадает с семейными данными по 4 независимым признакам (дата, город, сестра, училище). Это самозапись в соцсети, не архивный документ — но совпадение слишком точное для тёзки.',
+   check:'Спросить у родных: был ли у деда аккаунт ВК / адрес zh-bondar@yandex.ru; подтвердить свидетельством о рождении 1954.'},
+  {ids:['evgeniy'], level:'низкая', badge:'unverified',
+   title:'Бондаренко (Якименко) Татьяна, 1954, Темрюк (Familio) — возможная родственница по Темрюкскому району, не дед.',
+   base:'Familio: родилась 1954 в Темрюке, мать Крамарь Таисия, дети Вадим 03.08.1983 и Александр 01.11.1993. Совпадает место (Темрюк) и год — но это женщина, не Евгений Николаевич.',
+   check:'Сверить с родными: есть ли в Темрюке родня Бондаренко по Якименко/Крамарь.'},
+  {ids:['evgeniy'], level:'низкая', badge:'unverified',
+   title:'Род Бондаренко в Темрюкском районе — казаки ст. Старотитаровской (ГАКК ф.Р-586; Бондаренко Андрей Алексеевич, 1-я МВ; Фёдор Андреевич 16.02.1920).',
+   base:'ВГД: ГАКК ф.Р-586 (Темрюкский райисполком); казаки Бондаренко из ст. Старотитаровской. Привязки к Евгению нет, но объясняет, откуда фамилия в Темрюкском районе.',
+   check:'ГАКК: метрические книги/ревизские сказки по Старотитаровской за 1900–1920-е.'},
+  {ids:['vitaliy'], level:'низкая', badge:'unverified',
+   title:'В открытых базах есть несколько «Виталий Кузнецов» из Кирова, но ни один не подтверждён как дед (нет отчества и года рождения).',
+   base:'Поиск по «Кузнецов Виталий Киров»: 46 лет (1979), 52 года (1974), 74 года (Исетское) и др. — все без привязки к Алексею 1976 г.р. Familio: Кузнецов Виталий Юрьевич 11.06.1976 (другое отчество, другой человек). Нужны отчество и год рождения — без них сотни совпадений.',
+   check:'У родных: отчество и год рождения Виталия; затем запись о рождении Алексея 1976 в ЗАГС Кирова.'},
+  {ids:['tatyana'], level:'низкая', badge:'unverified',
+   title:'«Кузнецова Татьяна Ивановна» встречается в открытых базах (ОК, ИП в Костромской обл., свердловская чиновница), но ни одна не привязана к Кирову 1976.',
+   base:'Совпадения по ФИО без дат/места — только кандидаты. Девичья фамилия неизвестна, поэтому искать по «Иванова» в метриках нельзя без года рождения.',
+   check:'Свидетельство о браке Виталия и Татьяны (ЗАГС) — там её девичья фамилия и возраст.'},
+  {ids:['evgeniy'], level:'низкая', badge:'unverified',
+   title:'ИНН 230408065009 — Бондаренко Евгений Николаевич, Краснодарский край (ООО «ДОРПРИБОР», «МАСТЕРПЛАСТ», банкротное дело 2021). Возможно, наш дед — но тождество не доказано.',
+   base:'Совпадают ФИО и регион (дед жил в Темрюке/Лабинске — Краснодарский край). Год рождения 1954 в реестрах не публикуется. ИП в Ставрополе (ИНН 261901168477, с 2022) — другой человек.',
+   check:'Свидетельство о рождении 1954 г. (ЗАГС Темрюка) — там родители и точное место; сверить с ИНН у родных.'},
+  {ids:['evgeniy'], level:'низкая', badge:'unverified',
+   title:'«Бондаренко Николай Иванович» в базе ДРЕВО идёт по всем девяти источникам, включая метрические книги — кандидат в отцы Евгения Николаевича.',
+   base:'Отчество «Николаевич» у деда означает, что отца звали Николай. Имя «Николай» — одно из самых частых у Бондаренко (ДРЕВО). Прямой привязки к Темрюку/Лабинску нет.',
+   check:'Метрики/запись о рождении Евгения 1954: ФИО отца и матери, их возраст, место.'},
+  {ids:['viktor'], level:'низкая', badge:'unverified',
+   title:'В Книгах памяти ВОВ «Нехорошев Виктор Васильевич» не найден; есть Нехорошевы Григорий Васильевич (1903), Леонид Иванович (1926), Семен Иванович (1917) и Дмитрий Федорович (Хабаровский край) — не наши.',
+   base:'Если Виктор Васильевич родился до 1927 г., он мог воевать — но точного совпадения по ФИО и отчеству нет ни в Памяти народа, ни в Книгах памяти. Отчество «Васильевич» редкое для Нехорошевых в базах.',
+   check:'Уточнить год рождения у родных; затем pamyat-naroda.ru по точному ФИО+год.'},
+  {ids:['anna'], level:'средняя', badge:'wait',
+   title:'Метрика Анны 1923 г. — в ГААК ф.144, приход Николаевской церкви с. Тундриха (3 дела 1913–1917) или Троицкого храма с. Залесово (20 дел 1897–1917); перепись 1916 г. по Бажино — 142 домохозяина.',
+   base:'Бажино — в приходе Тундрихи (подтверждено за 1902, 1911). Анна родилась 15.02.1923 — уже после закрытия церкви в 1930-х записи вел ЗАГС, но метрики прихода до 1917 г. могут дать родителей Натальи.',
+   check:'Запрос в ГААК: метрические книги по Залесовскому району за 1923 г. и перепись 1916 г. по д. Бажино.'},
+  {ids:['natalia'], level:'средняя', badge:'wait',
+   title:'Семья Суминых могла переселиться на Алтай в 1883–1908 гг. (26 записей Сумин/Сумина в 17 сёлах, справочники переселенцев).',
+   base:'Алтай-генеалогия: фамилия Сумин/Сумина — 24+1+1 записей по сёлам Алтая, переселенцы 1883–1908. Метрические книги прихода Спирино — 7 дел 1859–1894. Если Наталья родом оттуда — след в метриках до 1923.',
+   check:'Алфавит переселенцев (ГААК) + метрики прихода Спирино за 1880-е–1900-е.'},
+  {ids:['tamara'], level:'средняя', badge:'wait',
+   title:'Тамара Васильевна родилась в Московской области (с. Николо-Урюпино или Поздняково), а «Пруссия» — семейная память о границе/перемещении, не подтверждённая документом.',
+   base:'Письмо бабушки: «родилась в Пруссии, но что записано в документах никто уже не знает». Родные помнят Московскую обл., сёла Николо-Урюпино/Поздняково. Без свидетельства 1927 г. обе версии равновероятны.',
+   check:'Свидетельство о рождении 1927 г. (ЗАГС Московской обл.) — там настоящая запись.'},
+  {ids:['nikolay'], level:'высокая', badge:'ok',
+   title:'Отчество деда по матери — Ефимович (не «Николаевич»): письмо бабушки называет «Бондаренко Николай Ефимович, 17.08.1926, Сумская область».',
+   base:'Раньше отчество знали только из отчества сына (Евгений Николаевич). Письмо бабушки прямо даёт «Николай Ефимович» — это прямое семейное свидетельство, не догадка по косвенным признакам.',
+   check:'Свидетельство о рождении 1926 г. (Сумская обл.) — подтвердить отчество отца (Ефим).'},
+{ids:['sumin_nikolay'], level:'высокая', badge:'ok',
+   title:'Сумин Николай Никитович (1914, с. Бажино Залесовского р-на) подтверждён в «Памяти народа» и «Бессмертном полку»: красноармеец, курсант разведвзвода, призван Залесовским РВК из с. Бажино в 1941, погиб 28.12.1943 под Гомелем.',
+   base:'Память народа (pamyat-naroda.ru/heroes/podvig-chelovek_nagrazhdenie31108597): 1914 г.р., мл. сержант, 7 мк/45 гв. минп, орден Красной Звезды 26.09.1944. Бессмертный полк (moypolk.ru/soldier/sumin-nikolay-nikitovich): 1914–28.12.1943, «мой дядя», призван из с. Бажино, 96 СД, Белорусский фронт, пропал без вести под Гомелем. Совпадает ФИО + год + село Бажино + Залесовский район.',
+   check:'Сверить с метрикой 1914 г. (ГААК) и уточнить у родных — тот ли это Николай (в Памяти народа место рождения указано «Московская обл., Коломна, с. Сосновка» — расхождение, требует проверки).'},
+  {ids:['sumin_nikolay','sumin_roman','sumin_anisim'], level:'средняя', badge:'wait',
+   title:'Братья Сумины — участники ВОВ: Николай подтверждён (1914, погиб 1943); Роман (1921) и Анисим (1918) пока не найдены в открытых базах.',
+   base:'По Николаю — два независимых источника (Память народа + Бессмертный полк). По Роману и Анисиму точных совпадений в открытом поиске нет — нужны годы призыва и отчество «Никитович» в точном поиске.',
+   check:'Память народа по «Сумин Роман Никитович 1921» и «Сумин Анисим Никитович 1918»; уточнить у родных, воевали ли.'},
+  {ids:['tamara'], level:'средняя', badge:'wait',
+   title:'«Пруссия» в семейной памяти Тамары — вероятно след границы/перемещения 1927 г., а не место в документах; родные помнят Московскую обл. (Николо-Урюпино/Поздняково).',
+   base:'Письмо бабушки: «родилась в Пруссии, но что записано в документах никто уже не знает». Без свидетельства 1927 г. обе версии равновероятны. Николо-Урюпино и Поздняково — реальные сёла Московской обл. (Красногорский/Одинцовский район).',
+   check:'ЗАГС Московской обл. — запись о рождении 20.10.1927 (настоящее место в документе).'},
+  {ids:['ekaterina'], level:'средняя', badge:'wait',
+   title:'Екатерина Николаевна (Сергеева) 29.12.1959, ст. Вознесенская Лабинского района — сестра Николая Ефимовича; место Лабинск совпадает с ПТУ №14 деда.',
+   base:'Письмо бабушки прямо называет «дедушкина сестра» и место (ст. Вознесенская, Лабинский район). Отчество Николаевна → отец Николай. Совпадает с биографией деда (Лабинск).',
+   check:'ЗАГС Лабинска — запись о рождении 1959: отец Николай Ефимович, мать Тамара Васильевна.'},
+  {ids:['sumin_nikita'], level:'высокая', badge:'ok',
+   title:'Дедушка Анны — Сумин Никита Дмитриевич (письмо бабушки). Отчество Дмитриевич → его отца звали Дмитрий.',
+   base:'Письмо бабушки: «Мой дедушка — Сумин Никита Дмитриевич». Раньше знали только имя «Никита» из отчества Анны. Теперь отчество даёт имя прапрадеда — Дмитрий.',
+   check:'Метрика Анны 1923 (ГААК) — там отец «Никита Дмитриевич».'}
+];
+
+/* Короткие подписи догадок для веера и древа (в том же порядке, что и hypotheses) */
+const H_SHORT = ['Нехорошева','27.12.1956','≈1856','Тундриха/Залесово','перепись 1916','брат Алексей?','мог быть на ВОВ','брак 1957–78','брак до 1976','Думчево/Залесово','брат Андрей?','раскулачивание 1930','1849?','Виталий Киров?','Татьяна Киров?','ИНН 230408065009','Николай Иванович?','нет в Книгах памяти','метрика ГААК 1923','переселенцы 1883–1908','ВК 07.03.1954 Темрюк','Якименко 1954 Темрюк','казаки Старотитаровской','Пруссия/Московская','Ефимович','Никита Дмитриевич','3 брата Суминых','Надежда 1958','Екатерина 1959','семья деда','2 дочери Виктора','Николай 1914 ВОВ','Роман/Анисим ВОВ?'];
+hypotheses.forEach((h,i)=>{ h.short = H_SHORT[i]; });
+const hypsFor = id => hypotheses.filter(h=>h.ids.includes(id));
+
+/* Вспомогательное */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function initials(p){ return p.name.replace(/\(.*?\)/g,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
+
+/* Вкладки */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected','false'));
+    t.setAttribute('aria-selected','true');
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    $('#panel-'+t.dataset.tab).classList.add('active');
+  });
+});
+
+/* Веер поколений: центр — Арсений, 2 сектора родителей, 4 — бабушек и дедушек,
+   8 пунктирных — прадеды, о которых пока нет ни одного имени. */
+function buildFan(){
+  const g = document.getElementById('fanGroups');
+  const cx=380, cy=400;
+  const R = { inner:44, parents:140, grands:280, greats:368 };
+
+  const polar = (r, deg)=>{ const a=deg*Math.PI/180; return [cx+r*Math.cos(a), cy+r*Math.sin(a)]; };
+
+  function ringSlice(a0, a1, r0, r1){
+    const [x0,y0]=polar(r0,a0), [x1,y1]=polar(r1,a0), [x2,y2]=polar(r1,a1), [x3,y3]=polar(r0,a1);
+    const large = (a1-a0)>180 ? 1 : 0;
+    return `M${x0} ${y0} L${x1} ${y1} A${r1} ${r1} 0 ${large} 1 ${x2} ${y2} L${x3} ${y3} A${r0} ${r0} 0 ${large} 0 ${x0} ${y0} Z`;
+  }
+  function textXY(a0, a1, r){
+    const [x,y]=polar(r,(a0+a1)/2);
+    return {x: x.toFixed(1), y: y.toFixed(1)};
+  }
+  /* Оранжевый кружок «?» на секторе: у человека есть догадка */
+  function hintMark(id, a0, a1, r){
+    const list = hypsFor(id);
+    if(!list.length) return '';
+    const [mx,my] = polar(r, (a0+a1)/2);
+    const t = esc(list.map(h=>h.level+': '+h.title).join(' • '));
+    return `<g class="fan-hint"><title>${t}</title>
+      <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="9" fill="#fde6b8" stroke="#d8a24a" stroke-width="1"/>
+      <text x="${mx.toFixed(1)}" y="${(+my+3.5).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a12">?</text>
+    </g>`;
+  }
+
+  /* Текстом прямо на секторе: короткие подписи догадок */
+  function hintText(id, x, y){
+    const list = hypsFor(id);
+    if(!list.length) return '';
+    return list.map((h,i)=>{
+      const col = h.badge==='ok' ? '#2e7d4f' : h.badge==='wait' ? '#8a5a12' : '#6f685e';
+      return `<text x="${x}" y="${(y + i*11).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="600" fill="${col}">${i===0?'догадка: ':''}${esc(h.short)}</text>`;
+    }).join('');
+  }
+
+  let html = '';
+
+  /* 8 секторов прадедов и прабабушек: Виктор и Анна известны, остальные 6 пока пусты */
+  const greats = [
+    {a0:180, a1:202.5}, {a0:202.5, a1:225},
+    {a0:225, a1:247.5}, {a0:247.5, a1:270},
+    {a0:270, a1:292.5}, {a0:292.5, a1:315},
+    {a0:315, a1:337.5, id:'viktor', name:'Виктор', sub:'прадедушка'},
+    {a0:337.5, a1:360, id:'anna', name:'Анна', sub:'прабабушка · 1923'}
+  ];
+  greats.forEach(s=>{
+    const d = ringSlice(s.a0+0.6, s.a1-0.6, R.grands+2, R.greats);
+    const t = textXY(s.a0, s.a1, (R.grands+R.greats)/2);
+    if (s.id){
+      html += `<g class="fan-slice" data-person="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}, ${esc(s.sub)}${hypsFor(s.id).length?', есть догадка':''}">
+        <path d="${d}" fill="#ead9cc" stroke="#fff" stroke-width="1.5"/>
+        <text x="${t.x}" y="${(+t.y-2).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="#6b3a22">${esc(s.name)}</text>
+        <text x="${t.x}" y="${(+t.y+11).toFixed(1)}" text-anchor="middle" font-size="8.5" fill="#6b3a22" opacity=".8">${esc(s.sub)}</text>
+        ${hintText(s.id, t.x, +t.y+23)}
+        ${hintMark(s.id, s.a0, s.a1, R.greats - 16)}
+      </g>`;
+    } else {
+      html += `<path d="${d}" fill="#f2efe8" stroke="#cfc8bb" stroke-width="1" stroke-dasharray="4 4" aria-hidden="true"/>
+        <text x="${t.x}" y="${t.y}" text-anchor="middle" font-size="10" fill="#a39c90" aria-hidden="true">?</text>`;
+    }
+  });
+
+  /* 4 сектора бабушек и дедушек */
+  const grands = [
+    {a0:180, a1:225, id:'vitaliy', name:'Виталий', sub:'дед по отцу', fill:'#cad9c4', deep:'#43603b'},
+    {a0:225, a1:270, id:'tatyana', name:'Татьяна', sub:'бабушка по отцу', fill:'#b9ceb0', deep:'#43603b'},
+    {a0:270, a1:315, id:'evgeniy', name:'Евгений', sub:'дед по маме', fill:'#e9c4b3', deep:'#8a4a2e'},
+    {a0:315, a1:360, id:'galina', name:'Галина', sub:'бабушка по маме', fill:'#f0d2c2', deep:'#8a4a2e'}
+  ];
+  grands.forEach(s=>{
+    const d = ringSlice(s.a0+0.8, s.a1-0.8, R.parents, R.grands);
+    const t = textXY(s.a0, s.a1, (R.parents+R.grands)/2 - 14);
+    html += `<g class="fan-slice" data-person="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}, ${esc(s.sub)}${hypsFor(s.id).length?', есть догадка':''}">
+      <path d="${d}" fill="${s.fill}" stroke="#fff" stroke-width="2"/>
+      <text x="${t.x}" y="${t.y}" text-anchor="middle" font-size="15" font-weight="600" fill="${s.deep}">${esc(s.name)}</text>
+      <text x="${t.x}" y="${(+t.y+15).toFixed(1)}" text-anchor="middle" font-size="10" fill="${s.deep}" opacity=".8">${esc(s.sub)}</text>
+      ${hintText(s.id, t.x, +t.y+28)}
+      ${hintMark(s.id, s.a0, s.a1, R.grands - 22)}
+    </g>`;
+  });
+
+  /* 2 сектора родителей */
+  const parents = [
+    {a0:180, a1:270, id:'aleksey', name:'Алексей', sub:'отец · 1976', fill:'#9fb8a0', deep:'#2f4631'},
+    {a0:270, a1:360, id:'marina', name:'Марина', sub:'мать · 1978', fill:'#dcae98', deep:'#6b3a22'}
+  ];
+  parents.forEach(s=>{
+    const d = ringSlice(s.a0+0.8, s.a1-0.8, R.inner, R.parents);
+    const t = textXY(s.a0, s.a1, (R.inner+R.parents)/2);
+    html += `<g class="fan-slice" data-person="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}, ${esc(s.sub)}${hypsFor(s.id).length?', есть догадка':''}">
+      <path d="${d}" fill="${s.fill}" stroke="#fff" stroke-width="2"/>
+      <text x="${t.x}" y="${(+t.y-4).toFixed(1)}" text-anchor="middle" font-size="17" font-weight="600" fill="${s.deep}">${esc(s.name)}</text>
+      <text x="${t.x}" y="${(+t.y+14).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="${s.deep}" opacity=".8">${esc(s.sub)}</text>
+      ${hintText(s.id, t.x, +t.y+28)}
+      ${hintMark(s.id, s.a0, s.a1, R.parents - 16)}
+    </g>`;
+  });
+
+  g.innerHTML = html;
+  g.querySelectorAll('.fan-slice').forEach(el=>{
+    const open = ()=>openModal(people[el.dataset.person]);
+    el.addEventListener('click', open);
+    el.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
+  });
+
+  /* центр — сам Арсений, кликабельная группа */
+  const center = document.getElementById('fanRoot');
+  if (center){
+    center.setAttribute('tabindex','0');
+    center.setAttribute('role','button');
+    center.setAttribute('aria-label','Арсений Кузнецов, 2003');
+    center.style.cursor='pointer';
+    center.addEventListener('click', ()=>openModal(people.arseniy));
+    center.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openModal(people.arseniy); } });
+  }
+}
+
+/* Сетка древа */
+function buildTree(){
+  const byGen = {1:[],2:[],3:[],4:[],5:[]};
+  Object.values(people).forEach(p=>byGen[generation[p.id]].push(p));
+  const birthLabel = p => p.birth && p.birth !== 'неизвестно' ? p.birth : 'дата неизвестна';
+  const renderNode = p => {
+    const hs = hypsFor(p.id);
+    const chips = hs.length ? `<span class="hints"><span class="hints-title">догадки:</span>${hs.map(h=>`<span class="hip ${h.badge}" title="${esc(h.title)}">${esc(h.short)}</span>`).join('')}</span>` : '';
+    return `<button class="node" data-person="${p.id}">
+      <span class="avatar ${p.sex==='f'?'f':''}">${initials(p)}</span>
+      <span style="min-width:0;flex:1">
+        <span class="nm" style="font-weight:600;font-size:14px;display:block">${esc(p.short)}</span>
+        <span class="meta" style="font-size:12px;color:var(--muted);display:block">${esc(birthLabel(p))} · ${esc(p.role)}</span>
+        ${chips}
+      </span>
+    </button>`;
+  };
+  const slots = [
+    ['#gen1', byGen[1], 1],
+    ['#gen2', byGen[2], 2],
+    ['#gen3', byGen[3], 4],
+    ['#gen4', byGen[4], 4],
+    ['#gen5', byGen[5], 1]
+  ];
+  slots.forEach(([sel, arr, cols])=>{
+    const el = document.querySelector(sel);
+    el.style.gridTemplateColumns = cols === 1 ? 'minmax(0,1fr)' : `repeat(${cols},minmax(0,1fr))`;
+    const fillers = Math.max(0, cols - arr.length);
+    el.innerHTML = arr.map(renderNode).join('') +
+      Array.from({length: fillers}, ()=>`<div class="node empty">пока пусто</div>`).join('');
+  });
+  document.querySelectorAll('.node[data-person]').forEach(el=>{
+    el.addEventListener('click', ()=>openModal(people[el.dataset.person]));
+  });
+}
+
+/* Люди + поиск */
+function personCard(p){
+  const badge = p.birth!=='неизвестно'
+    ? `<span class="badge ok">слово владельца</span>`
+    : `<span class="badge wait">нужны документы</span>`;
+  return `<button class="person-card" data-person="${p.id}">
+    <span class="avatar ${p.sex==='f'?'f':''}">${initials(p)}</span>
+    <span style="min-width:0">
+      <span class="nm" style="display:block">${esc(p.short)}</span>
+      <span class="meta" style="display:block">${esc(p.role)} · ${p.birth!=='неизвестно'?esc(p.birth):'дата неизвестна'}</span>
+    </span>
+  </button>`;
+}
+function buildPeople(){
+  const grid = document.getElementById('peopleGrid');
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const list = Object.values(people).filter(p=>!q || p.name.toLowerCase().includes(q) || p.short.toLowerCase().includes(q) || (p.role||'').toLowerCase().includes(q));
+  grid.innerHTML = list.map(personCard).join('');
+  document.getElementById('noRes').style.display = list.length ? 'none' : 'block';
+  grid.querySelectorAll('.person-card').forEach(el=>{
+    el.addEventListener('click', ()=>openModal(people[el.dataset.person]));
+  });
+}
+document.getElementById('q').addEventListener('input', buildPeople);
+
+/* Догадки */
+function buildGuesses(){
+  const el = document.getElementById('guessList');
+  el.innerHTML = hypotheses.map(h=>`
+    <div class="doc">
+      <div style="flex:1">
+        <div class="t">${esc(h.title)}</div>
+        <div class="d"><b>На чём основано:</b> ${esc(h.base)}</div>
+        <div class="d"><b>Как проверить:</b> ${esc(h.check)}</div>
+      </div>
+      <span class="badge ${h.badge}">${esc(h.level)}</span>
+    </div>`).join('');
+}
+
+/* Источники */
+function buildDocs(){
+  const items = [
+    {t:'Переданные данные владельца древа (28.12.2026)', d:'Арсений (09.04.2003, Киров); Алексей (12.09.1976, Киров); Марина (09.02.1978, Иркутск); Татьяна Ивановна; Виталий Кузнецов; Евгений Николаевич (07.03.1954, Темрюк; жил в Лабинске; сестра Екатерина); Галина Викторовна (по паспорту 01.01.1957, по памяти — 27.12); Анна Никитична Сумина (15.02.1923, Алтайский край, с. Бажино); Виктор Васильевич Нехорошев; Наталья Степановна Сумина (в 1962 — 105 лет).', b:'ok', label:'подтверждено словами владельца'},
+    {t:'Википедия · «Бажино (Алтайский край)»', d:'Упразднённый посёлок Залесовского района: основан в 1827 году, в 1928 — 249 хозяйств и центр Бажинского сельсовета, исключён из учётных данных в 1987 году. Даёт место поиска метрик по Анне Никитичне.', b:'ok', label:'справочно', link:'https://ru.wikipedia.org/wiki/Бажино_(Алтайский_край)'},
+    {t:'ИП Кузнецов Алексей Витальевич, Киров (ИНН 434559915892, ОГРНИП 305434506200062)', d:'Зарегистрирован 03.03.2005, прекратил деятельность 31.01.2017. «Деятельность вспомогательная, связанная с автомобильным транспортом» (52.21.2). Совпадение по ФИО и городу — кандидат, а не подтверждение.', b:'unverified', label:'кандидат', link:'https://www.rusprofile.ru/ip/305434506200062'},
+    {t:'ЦГАКО · база «Метрические книги» (1749–1918)', d:'Православные приходы Вятской епархии; поиск по обязательному полю «Село/Город». Для поиска прадедов по кировской ветви.', b:'ok', label:'рабочий инструмент', link:'https://cgako.ru/base/met.php'},
+    {t:'ГАИО · ЕАИС, фонд 50 «Иркутская духовная консистория» (1746–1920)', d:'Метрические книги церквей Иркутска и губернии; часть фондов оцифрована. Для поиска прадедов по иркутской ветви.', b:'ok', label:'рабочий инструмент', link:'https://ais.xn--80afqy.xn--p1ai/'},
+    {t:'Память народа — карточка «Бондаренко Евгений Николаевич, 1918 г.р.»', d:'Не совпадает по году рождения (наш дед — 07.03.1954) и месту: 31.08.1918, Ленинградская область. Это другой человек.', b:'unverified', label:'не наша запись', link:'https://pamyat-naroda.ru/heroes/podvig-chelovek_nagrazhdenie19652981'},
+    {t:'Память народа — проверены «Нехорошев Виктор Васильевич» и «Сумина Анна Никитична», 1923', d:'Точных совпадений нет. Найден только Нехорошев Виктор Иванович, 1912, Московская обл. (не то отчество); Сумина Анна Никитична 1923 г.р. в базе не отыскалась.', b:'unverified', label:'совпадений нет', link:'https://pamyat-naroda.ru/'},
+    {t:'Троицкий храм с. Залесово и Николаевская церковь с. Тундриха (drevo-info.ru)', d:'Троицкий храм (1897–1900) включал деревни Шмакова, Переборная, Заплывина, Усть-Каменская, Тундриха, Аристова, Пещерка, Бажина, Ново-Уропская, Обухова, Ново-Каменка. В 1910 г. Тундриха стала отдельным приходом (деревянная Николаевская церковь, закрыта в 1930-х, перестроена в 1952 г.).', b:'ok', label:'справочно', link:'https://drevo-info.ru/articles/13672000'},
+    {t:'Перепись 1916 г. — д. Бажино, Залесовская волость Барнаульского уезда', d:'По данным форума ВГД: Бажино — 142 домохозяина (перепись 1916 г., ГАТО). Может содержать семью Суминых.', b:'ok', label:'справочно', link:'https://forum.vgd.ru/post/9527/18198/p630889.htm'},
+    {t:'Яндекс · Поиск по архивам (метрические книги, ревизские сказки, исповедные ведомости)', d:'Бесплатно. Нейросети распознали рукописный текст документов от середины XVIII до начала XX века (метрики — с 1720-х по 1920-е), включая дореформенную орфографию. Ищет по фамилии, отчеству, селу — как в интернете, с просмотром оригинала. ~3 млн страниц. Первый шаг для кировской и иркутской ветвей.', b:'ok', label:'рабочий инструмент', link:'https://yandex.ru/archive'},
+    {t:'ВКонтакте · профиль «Евгений Бондаренко» (vk.ru/id300817205)', d:'Самозапись: день рождения 07.03.1954, город Темрюк, братья/сёстры — Екатерина, образование «Профессиональное училище №14 Лабинск 1969–1971», сайт zh-bondar@yandex.ru. Совпадает с семейными данными по 4 признакам (дата, место, сестра, училище). Не архивный документ — кандидат с высокой уверенностью.', b:'ok', label:'кандидат (самозапись)', link:'https://vk.ru/id300817205'},
+    {t:'Письмо бабушки (по маме), 28.12.2026 — новые люди и даты', d:'Бондаренко (Голубева) Тамара Васильевна 20.10.1927 Московская обл. (сама говорила — Пруссия); Бондаренко Николай Ефимович 17.08.1926 Сумская обл.; Голубева Полина и Голубев Василий (Московская обл., с. Николо-Урюпино/Поздняково); братья Сумины: Николай Никитович 1914, Роман Никитович 18.02.1921, Анисим Никитович 1918 (все с. Бажино); дедушка Сумин Никита Дмитриевич; сёстры: Прима(Сумина) Нина Александровна 28.10.1949, Симоне(Сумина) Надежда Викторовна 21.01.1958 (с. Бажино); дедушкина сестра Сергеева(Бондаренко) Екатерина Николаевна 29.12.1959 ст. Вознесенская Лабинского района. Прямое семейное свидетельство — источник фактов, не догадка.', b:'ok', label:'семейное письмо', link:'https://vk.ru/id300817205'},
+    {t:'Память народа · Сумин Николай Никитович (1914)', d:'pamyat-naroda.ru/heroes/podvig-chelovek_nagrazhdenie31108597: 1914 г.р., мл. сержант, 7 мк/45 гв. минп, орден Красной Звезды 26.09.1944. В карточке место рождения — Московская обл., Коломна, с. Сосновка (расхождение с письмом «с. Бажино» — проверить).', b:'ok', label:'подтверждён (ВОВ)', link:'https://pamyat-naroda.ru/heroes/podvig-chelovek_nagrazhdenie31108597'},
+    {t:'Бессмертный полк · Сумин Николай Никитович (Залесовский район)', d:'moypolk.ru/soldier/sumin-nikolay-nikitovich: 1914–28.12.1943, красноармеец/курсант разведвзвода, призван Залесовским РВК из с. Бажино в 1941, 96 СД Белорусский фронт, пропал без вести под Гомелем. «Это мой дядя». Второй независимый источник по Николаю.', b:'ok', label:'подтверждён (ВОВ)', link:'https://www.moypolk.ru/soldier/sumin-nikolay-nikitovich'},
+    {t:'ВГД · уроженцы Алтайского края (тема 19163)', d:'forum.vgd.ru/post/101/19163 — список уроженцев Алтайского края, призванных в 1941; среди них 21.03.1921 (год совпадает с Романом Никитовичем). Для поиска Романа и Анисима по точным ФИО.', b:'ok', label:'рабочий инструмент', link:'https://forum.vgd.ru/post/101/19163/p316584.htm'},
+    {t:'ЦГАКО · ф.237, оп.79 — метрические книги церквей Сарапульского уезда (1745–1915)', d:'Описи дел (метрические книги, клировые ведомости, исповедные росписи). Пример: д.39 — 1815 г., д.40 — 1817 г., д.41 — 1818 г. Для поиска прадедов по вятской ветви, если нет в Яндексе.', b:'ok', label:'рабочий инструмент', link:'https://inv.velikie.org/archive/cga-ko/237/79'},
+    {t:'ГААК · ф.144 «Метрические книги церквей» (Барнаул, 1835–1927)', d:'Коллекция метрических книг православных, старообрядческих церквей и римско-католического костёла Барнаула; пополняется из архива ЗАГС Алтайского края. 5189 дел. Для метрик по Анне Никитичне (Залесовский район).', b:'ok', label:'рабочий инструмент', link:'https://altarchives.ru/stocks/441343459'},
+    {t:'ГААК · ф.144, опись 6 — с. Тундриха (дело 00663)', d:'Метрическая книга о родившихся, бракосочетавшихся и умерших с. 00663: Калиновка, Филинова, Переборная, Заплывино, Усть-Каменка, Тундриха, Ветохино, Аристово. Прямой след прихода по Анне.', b:'unverified', label:'дело-кандидат', link:'https://forum.vgd.ru/519/17249'},
+    {t:'Алтай-генеалогия · Николаевская церковь д. Тундриха (приход и метрики)', d:'Построена 1914; деревянная однопрестольная 1910; 1226 душ обоего пола. Метрические книги: 3 дела за 1913–1917 гг. Окладные книги: 1 дело 1845 г. Перепись 1901 г.: 3 дела. Метрические книги прихода Залесовское: 20 дел за 1897–1917 гг. Связь селения с приходом подтверждена за 1902, 1911.', b:'ok', label:'справочно', link:'https://asp.altaigen.ru/altaimap/cerkov/nikolaevskaya-tundrikha-ch17'},
+    {t:'Алтай-генеалогия · фамилия Сумин/Сумина по сёлам Алтая', d:'26 записей в 17 населённых пунктах; переселенцы 1883–1908 гг. Из них Сумин — 24 записи, Сумина — 1, Сумын — 1. Метрические книги 7 дел за 1859–1894; окладные книги 1 дело 1861. Для поиска рода Суминых по приходу Спирино.', b:'ok', label:'справочно', link:'https://asp.altaigen.ru/altaimap/familiya/sumin'},
+    {t:'ДРЕВО · фамилия Бондаренко (8 632 захоронения, 173 012 военных записей)', d:'Самая ранняя запись — 1868 г. Чаще всего имена Иван, Николай, Василий, Владимир, Александр. «Бондаренко Николай Иванович» идёт по всем девяти источникам, включая метрические книги. Для поиска отца Евгения Николаевича.', b:'ok', label:'справочно', link:'https://tree.zahoron.ru/familiya/bondarenko'},
+    {t:'ДРЕВО · фамилия Сумина (597 захоронений, 230 военных записей)', d:'Самая ранняя запись — 1913 г. 827 записей всего. Документальное изучение опирается на метрики, ревизские сказки и военный учёт.', b:'ok', label:'справочно', link:'https://tree.zahoron.ru/familiya/sumina'},
+    {t:'Familio · Кузнецов Виталий Юрьевич (11.06.1976) — тёзка, не наш', d:'Родился 11.06.1976, отец Кузнецов Юрий, мать Кузнецова Наталья. Совпадает год рождения с дедом (1976), но отчество другое (Юрьевич, не Витальевич) и семья не кировская. Пример, почему без отчества поиск по «Кузнецов» бесполезен.', b:'unverified', label:'тёзка', link:'https://familio.org/persons/abea8cfd-1cd8-4535-b364-7688de8fab3b'},
+    {t:'Rusprofile · Бондаренко Евгений Николаевич, ИНН 230408065009 (Краснодарский край)', d:'Учредитель ООО «ДОРПРИБОР» и «МАСТЕРПЛАСТ» (2009–2026), регион присвоения ИНН — Краснодарский край (Темрюк/Лабинск — тот же регион). Год рождения в реестрах не публикуется. Кандидат, тождество не доказано.', b:'unverified', label:'кандидат', link:'https://www.audit-it.ru/contragent/fl/230408065009_bondarenko-evgenii-nikolaevich'},
+    {t:'ДРЕВО · «Бондаренко Николай Иванович» — по всем девяти источникам', d:'В сводной базе ДРЕВО запись идёт по метрическим книгам и ещё восьми источникам. Имя Николай — одно из самых частых у Бондаренко. Кандидат в отцы Евгения Николаевича — но без привязки к Темрюку.', b:'unverified', label:'кандидат', link:'https://tree.zahoron.ru/familiya/bondarenko'},
+    {t:'Книга памяти Хабаровского края — Нехорошев Дмитрий Федорович и др.', d:'В списке погибших: Нехорошев Дмитрий Федорович, Михаил Иванович (×2). «Нехорошев Виктор Васильевич» в Книгах памяти не найден — только однофамильцы других отчеств.', b:'unverified', label:'совпадений нет', link:'https://khabkrai.ru/khabarovsk-krai/Istoriya-kraya/Kniga-pamyati?letter=%D0%BD'},
+    {t:'Книга памяти Ногинского района — Нехорошев Григорий Васильевич (1903), Леонид Иванович (1926), Семен Иванович (1917)', d:'Призванные Ногинским ГВК. Отчества не «Васильевич» — не наши. Показывает: по одному ФИО без года и места совпадений в военных базах нет.', b:'unverified', label:'не наши', link:'https://www.bogorodsk-noginsk.ru/voyna/kniga/n.html'},
+    {t:'Алтай-генеалогия · Сумин/Сумина — 26 записей в 17 сёлах Алтая (переселенцы 1883–1908)', d:'Сумин — 24 записи, Сумина — 1, Сумын — 1. Метрические книги 7 дел за 1859–1894; окладные книги 1 дело 1861. Приход Спирино. Откуда могла переселиться семья Натальи Степановны.', b:'ok', label:'справочно', link:'https://asp.altaigen.ru/altaimap/familiya/sumin'},
+    {t:'ВГД · Кузнецовы, Козловы (Вятская) — тема №43278', d:'На форуме ищут Кузнецовых и Козловых по Вятской губернии; метрические книги 1735–1917, описи 73, 75, 78, 223–226. Для кировской ветви — когда будет отчество и год Виталия.', b:'ok', label:'форум', link:'https://forum.vgd.ru/1123/43278'},
+    {t:'Familio · д. Бажино, Барнаульский округ, Сибирский край (на 1930)', d:'Статус: не существует. Упоминается в справочниках: Томская губерния, Барнаульский округ; Барнаульский уезд, Залесовская волость; список населённых мест Сибирского края 1930 г. Хозяйств по переписи 1926 — указано на странице.', b:'ok', label:'справочно', link:'https://familio.org/settlements/86b4f326-46e6-4b74-a572-9d52f5649e6c'},
+    {t:'Familio · Сумина Домна Андреевна (1865) и род Сум/Засмолина', d:'Сумина Домна Андреевна 1865 г.р.; Сумин Дементий Семенович; Сумин Семен Дементьевич 1887; Засмолина (Сумина) Агрипина Дементьева 1897 — Кирза, Ордынский район, Новосибирская область. Метрическая книга Николаевской церкви с. Спирино за 1902 г. [ГАНО. Д-156, оп.1, д.3346]. Пример, где искать Сум иных по приходу.', b:'unverified', label:'тёзки', link:'https://familio.org/persons/8573938f-aa57-464b-bec9-2ae3da912aed'},
+    {t:'Книга памяти Алтайского края — Нехорошев Гавриил Антонович (1912, с. Думчево)', d:'Родился в 1912 г. в с. Думчево Залесовского района; призван Залесовским РВК в июне 1941 г.; сержант, командир отделения; пропал без вести в феврале 1942 г. Тот же Залесовский район, что и Бажино, — основание для алтайской догадки по Нехорошевым.', b:'ok', label:'справочно', link:'https://altai-pamyat.ru/soldiers/Nehoroschew-g-a'},
+    {t:'Открытый список — Нехорошев Андрей Васильевич (1917)', d:'Алтайская губ., член колхоза им. Блюхера, с. Голубцово; арестован 16.11.1937, осуждён на 8 лет, реабилитирован 26.04.1961. Отчество совпадает — кандидат в братья Виктора Васильевича.', b:'unverified', label:'кандидат', link:'https://ru.openlist.wiki/Нехорошев_Андрей_Васильевич_(1917)'},
+    {t:'Открытый список — Сумин Дмитрий Елизарович (1923), Сумин Иван Лукич (1930)', d:'Алтайский край, статья «кулаки» (1930), спецпоселение в Томскую обл. (источник: УВД Томской обл.). Родство с Суминой Анной Никитичной не доказано.', b:'unverified', label:'кандидат', link:'https://ru.openlist.wiki/Сумин_Дмитрий_Елизарович_(1923)'},
+    {t:'Zahoron.ru — Нехорошев Виктор Васильевич (запись скрыта)', d:'В сводной базе захоронений есть запись «Нехорошев Виктор Васильевич», даты и город скрыты платным доступом. Возможно, это наш прадед — но проверить без подписки нельзя.', b:'unverified', label:'не подтверждено', link:'https://tree.zahoron.ru/familiya/nekhoroshev'},
+    {t:'Familio — Сумина Наталья Степановна (1849, д. Орлово)', d:'Отец — Степан Михайлович; муж — Сумин Василий Яковлевич (1848); сын — Сумин Александр Васильевич (1867). Год рождения не совпадает с расчётом ≈1856–1857 — тёзка или ошибка.', b:'unverified', label:'тёзка?', link:'https://familio.org/persons/58e69dda-73b7-4bb4-817a-e89cb68cc519'},
+    {t:'GitHub · gramps-project/gramps (3273★)', d:'Открытая программа для родословных (Python) с поддержкой GEDCOM. Кнопка «GEDCOM» в шапке выгружает наше древо — файл открывается в Gramps и других программах.', b:'ok', label:'используем', link:'https://github.com/gramps-project/gramps'},
+    {t:'GitHub · fisharebest/webtrees (851★)', d:'Онлайн-генеалогия (PHP), читает GEDCOM; подходит для хранения древа в сети.', b:'ok', label:'справочно', link:'https://github.com/fisharebest/webtrees'},
+    {t:'GitHub · donatso/family-chart (816★)', d:'JS-библиотека семейного древа на d3; ориентир по кликабельным карточкам и раскладке.', b:'ok', label:'ориентир', link:'https://github.com/donatso/family-chart'},
+    {t:'GitHub · FamilySearch/GEDCOM (299★)', d:'Спецификация GEDCOM — стандарта обмена генеалогическими данными. По ней сделан экспорт «GEDCOM» в шапке.', b:'ok', label:'используем', link:'https://github.com/FamilySearch/GEDCOM'},
+    {t:'ЗАГС / Госуслуги — повторные свидетельства', d:'Единственный достоверный источник точных дат и мест рождения; открытый поиск эти данные не содержит. Запрос: «повторное свидетельство о рождении».', b:'wait', label:'нужен доступ', link:'https://www.gosuslugi.ru/'}
+  ];
+  document.getElementById('docsList').innerHTML = items.map(it=>`
+    <div class="doc">
+      <div style="flex:1">
+        <div class="t">${it.link?`<a href="${it.link}" target="_blank" rel="noopener">${esc(it.t)}</a>`:esc(it.t)}</div>
+        <div class="d">${esc(it.d)}</div>
+      </div>
+      <span class="badge ${it.b}">${esc(it.label)}</span>
+    </div>`).join('');
+}
+
+/* Что запросить в архивах и ЗАГС */
+function buildZags(){
+  const items = [
+    {t:'Повторное свидетельство о рождении — Кузнецов Алексей Витальевич (12.09.1976, Киров)', d:'ЗАГС по месту регистрации рождения (Киров) или Госуслуги. Даст точную дату/место и ФИО родителей — закрывает отчество Виталия и девичью фамилию Татьяны Ивановны.', who:'aleksey', where:'ЗАГС г. Кирова / Госуслуги', why:'отчество деда + девичья фамилия бабушки', b:'wait', label:'нужен доступ'},
+    {t:'Повторное свидетельство о рождении — Кузнецова (Бондаренко) Марина Евгеньевна (09.02.1978, Иркутск)', d:'ЗАГС Иркутска или Госуслуги. Даст девичью фамилию матери (Бондаренко) и подтверждение места.', who:'marina', where:'ЗАГС г. Иркутска / Госуслуги', why:'фамилия до брака + место', b:'wait', label:'нужен доступ'},
+    {t:'Свидетельство о браке — Виталий Кузнецов и Татьяна Ивановна (до 1976)', d:'ЗАГС по месту заключения брака (предположительно Киров). В записи — их возраст, место рождения и девичья фамилия Татьяны.', who:'tatyana', where:'ЗАГС г. Кирова / Госуслуги', why:'девичья фамилия + год/место рождения обоих', b:'wait', label:'нужен доступ'},
+    {t:'Свидетельство о рождении — Бондаренко Евгений Николаевич (07.03.1954, Темрюк)', d:'ЗАГС Темрюка (Краснодарский край). Даст ФИО и возраст родителей — ключ к Николаю (отчество, откуда родом).', who:'evgeniy', where:'ЗАГС г. Темрюка', why:'отчество и происхождение Николая', b:'wait', label:'нужен доступ'},
+    {t:'Свидетельство о рождении — Бондаренко (Нехорошева?) Галина Викторовна (1957)', d:'ЗАГС по месту рождения (уточнить у родных — вероятно Алтайский край). Даст настоящую дату (27.12.1956 или 01.01.1957), место и девичью фамилию Нехорошева.', who:'galina', where:'ЗАГС (уточнить) / Госуслуги', why:'настоящая дата + девичья фамилия официально', b:'wait', label:'нужен доступ'},
+    {t:'Метрическая запись о рождении — Сумина Анна Никитична (15.02.1923, с. Бажино)', d:'ГААК, ф.144 (метрические книги церквей), приход Николаевской церкви с. Тундриха или Троицкого храма с. Залесово. Даст ФИО и возраст родителей — Никиту и Наталью.', who:'anna', where:'ГААК (Барнаул), ф.144', why:'имена и возраст родителей Анны', b:'wait', label:'архивный запрос'},
+    {t:'Метрическая запись о браке/рождении — Нехорошев Виктор Васильевич (год и место неизвестны)', d:'Сначала уточнить год и место у родных; затем ГААК (Залесовский район) или Память народа, если был на ВОВ. Без года поиск по фамилии даёт сотни тёзок.', who:'viktor', where:'ГААК / Память народа (после уточнения)', why:'год и место рождения прадеда', b:'wait', label:'сначала уточнить у родных'},
+    {t:'Перепись 1916 г. — д. Бажино, Залесовская волость (семья Суминых)', d:'ГАТО / ГААК. Если Наталья Степановна уже жила в Бажино, семью можно найти пофамильно — 142 домохозяина по форуму ВГД.', who:'natalia', where:'ГАТО / ГААК', why:'пофамильный состав семьи до 1923', b:'wait', label:'архивный запрос'},
+    {t:'Сельскохозяйственная перепись 1917 г. — Алтайский округ (Сумины, переселенцы 1883–1908)', d:'ГААК, алфавитные списки переселенцев. 26 записей Сумин/Сумина в 17 сёлах — оттуда родом могла быть семья.', who:'natalia', where:'ГААК', why:'откуда переехала семья Суминых', b:'unverified', label:'кандидат-запрос'},
+    {t:'Ревизские сказки и метрики — Вятка/Киров (род Кузнецовых, дед Виталий)', d:'ЦГАКО, база «Метрические книги» (1749–1918) + Яндекс Поиск по архивам. Нужны отчество и год рождения Виталия — без них «Кузнецов» в Кирове даёт сотни совпадений.', who:'vitaliy', where:'ЦГАКО / Яндекс Архивы', why:'отчество и год рождения деда', b:'wait', label:'сначала уточнить у родных'},
+    {t:'Военные базы — Нехорошев Виктор Васильевич (если 1900–1927 г.р.)', d:'Память народа, ОБД «Мемориал», Подвиг народа. Точного совпадения пока нет (найден только Виктор Иванович 1912, Моск. обл.).', who:'viktor', where:'pamyat-naroda.ru / obd-memorial.ru', why:'дата и место рождения, если воевал', b:'unverified', label:'проверить после уточнения года'},
+    {t:'Запрос в ГАИО — фонд 50 (Иркутская духовная консистория, 1746–1920)', d:'Метрические книги церквей Иркутска. Для прадедов по иркутской ветви (откуда Бондаренко/Николай). Часть дел оцифрована в ЕАИС.', who:'evgeniy', where:'ГАИО, ЕАИС', why:'след рода Бондаренко в Иркутске', b:'wait', label:'архивный запрос'}
+  ];
+  document.getElementById('zagsList').innerHTML = items.map(it=>`
+    <div class="doc">
+      <div style="flex:1">
+        <div class="t">${esc(it.t)}</div>
+        <div class="d">${esc(it.d)}</div>
+        <div style="font-size:12px;color:#8a5a12;margin-top:4px"><b>Кому:</b> ${esc(it.who)} · <b>Где:</b> ${esc(it.where)} · <b>Зачем:</b> ${esc(it.why)}</div>
+      </div>
+      <span class="badge ${it.b}">${esc(it.label)}</span>
+    </div>`).join('');
+}
+
+/* Таймлайн */
+function buildTimeline(){
+  const ev = [
+    {y:'≈1856', t:'Рождение Натальи Степановны Суминой (расчёт: в 1962 г. ей 105 лет)', s:'слова родных · расчёт' },
+    {y:'1923', t:'15 февраля — рождение Анны Никитичны Суминой (Алтайский край, с. Бажино)', s:'слова владельца' },
+    {y:'1954', t:'7 марта — рождение Евгения Николаевича Бондаренко (г. Темрюк)', s:'слова владельца' },
+    {y:'1957', t:'1 января — рождение Галины Викторовны (по паспорту; по памяти родных — 27 декабря)', s:'слова владельца' },
+    {y:'1976', t:'Рождение Алексея Витальевича Кузнецова', s:'слова владельца' },
+    {y:'1978', t:'Рождение Марины Евгеньевны Бондаренко (Иркутск)', s:'слова владельца' },
+    {y:'2003', t:'9 апреля — рождение Арсения Алексеевича Кузнецова (Киров)', s:'слова владельца' },
+    {y:'2005', t:'03.03.2005 — ИП «Кузнецов Алексей Витальевич» (Киров) зарегистрирован', s:'открытый реестр · кандидат' },
+    {y:'2017', t:'31.01.2017 — ИП прекратил деятельность', s:'открытый реестр · кандидат' },
+    {y:'2026', t:'28.12.2026 — в древе 10 человек, 5 поколений', s:'эта страница' }
+  ];
+  document.getElementById('timeline').innerHTML = ev.map(e=>`
+    <div class="tl-item">
+      <div class="tl-year">${e.y}</div>
+      <div class="tl-text">${esc(e.t)}</div>
+      <div class="tl-src">${esc(e.s)}</div>
+    </div>`).join('');
+}
+
+/* Модальное окно */
+function openModal(p){
+  if(!p) return;
+  document.getElementById('modalAvatar').textContent = initials(p);
+  document.getElementById('modalAvatar').className = 'avatar '+(p.sex==='f'?'f':'');
+  document.getElementById('modalName').textContent = p.name;
+  document.getElementById('modalSub').textContent = p.role;
+  document.getElementById('modalRows').innerHTML = p.facts.map(f=>{
+    const b = f.confidence==='pending' ? `<span class="badge wait" style="margin-left:6px">нужно</span>`
+      : f.confidence==='candidate' ? `<span class="badge unverified" style="margin-left:6px">кандидат</span>`
+      : `<span class="badge ok" style="margin-left:6px">есть</span>`;
+    return `<dt>${esc(f.label)}</dt><dd>${esc(f.value)}${b}</dd>`;
+  }).join('');
+  document.getElementById('modalSources').innerHTML = p.sources.map(s=>`<li>${esc(s)}</li>`).join('');
+  const mg = document.getElementById('modalGuesses');
+  const rel = hypotheses.filter(h=>h.ids.includes(p.id));
+  mg.innerHTML = rel.length ? rel.map(h=>`<li><b>${esc(h.level)}:</b> ${esc(h.title)} <span style="color:var(--muted)">(${esc(h.check)})</span></li>`).join('') : '<li>Пока нет.</li>';
+  document.getElementById('modalTodo').textContent = p.todo;
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+function closeModal(){ document.getElementById('modalBackdrop').classList.remove('open'); }
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalClose2').addEventListener('click', closeModal);
+document.getElementById('modalBackdrop').addEventListener('click', e=>{ if(e.target===e.currentTarget) closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+/* ---- Экспорт GEDCOM 5.5.1 (стандарт FamilySearch/GEDCOM) ----
+   Файл открывается в Gramps, webtrees и других генеалогических программах. */
+const FAMILIES = [
+  {id:'F1', husb:'aleksey', wife:'marina', chil:['arseniy']},
+  {id:'F2', husb:'vitaliy', wife:'tatyana', chil:['aleksey']},
+  {id:'F3', husb:'evgeniy', wife:'galina', chil:['marina']},
+  {id:'F4', husb:'viktor', wife:'anna', chil:['galina']},
+  {id:'F5', husb:null, wife:'natalia', chil:['anna']}
+];
+const GED_NAMES = {
+  arseniy:{givn:'Арсений Алексеевич', surn:'Кузнецов'},
+  aleksey:{givn:'Алексей Витальевич', surn:'Кузнецов'},
+  marina:{givn:'Марина Евгеньевна', surn:'Кузнецова'},
+  tatyana:{givn:'Татьяна Ивановна', surn:'Кузнецова'},
+  vitaliy:{givn:'Виталий', surn:'Кузнецов'},
+  evgeniy:{givn:'Евгений Николаевич', surn:'Бондаренко'},
+  galina:{givn:'Галина Викторовна', surn:'Бондаренко'},
+  viktor:{givn:'Виктор Васильевич', surn:'Нехорошев'},
+  anna:{givn:'Анна Никитична', surn:'Сумина'},
+  natalia:{givn:'Наталья Степановна', surn:'Сумина'}
+};
+const GED_MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+function gedDate(s){
+  const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(s || '');
+  if (m) return `${+m[1]} ${GED_MONTHS[+m[2]-1]} ${m[3]}`;
+  if ((s || '').includes('1856')) return 'ABT 1856';
+  return '';
+}
+function buildGedcom(){
+  const idMap = {};
+  Object.keys(people).forEach((k,i)=>{ idMap[k] = '@I' + (i+1) + '@'; });
+  const famc = {}, fams = {};
+  FAMILIES.forEach(f=>{
+    f.chil.forEach(c=>{ famc[c] = f.id; });
+    if (f.husb) fams[f.husb] = f.id;
+    if (f.wife) fams[f.wife] = f.id;
+  });
+  const L = [];
+  L.push('0 HEAD');
+  L.push('1 SOUR drevo-kuznetsov.html');
+  L.push('2 NAME Семейное древо Кузнецовых — Бондаренко');
+  L.push('1 GEDC');
+  L.push('2 VERS 5.5.1');
+  L.push('2 FORM LINEAGE-LINKED');
+  L.push('1 CHAR UTF-8');
+  L.push('1 SUBM @U1@');
+  L.push('0 @U1@ SUBM');
+  L.push('1 NAME Арсений Кузнецов');
+  Object.keys(people).forEach(k=>{
+    const p = people[k];
+    const n = GED_NAMES[k] || {givn:p.name, surn:''};
+    L.push(`0 ${idMap[k]} INDI`);
+    L.push(`1 NAME ${n.givn} /${n.surn}/`);
+    L.push(`2 GIVN ${n.givn}`);
+    if (n.surn) L.push(`2 SURN ${n.surn}`);
+    L.push(`1 SEX ${p.sex === 'f' ? 'F' : 'M'}`);
+    const d = gedDate(p.birth);
+    const pl = p.birthPlace && !/неизвестно|не установлено/.test(p.birthPlace)
+      ? p.birthPlace.replace(/\s*\(.*?\)\s*/g,'').trim() : '';
+    if (d || pl){
+      L.push('1 BIRT');
+      if (d) L.push(`2 DATE ${d}`);
+      if (pl) L.push(`2 PLAC ${pl}`);
+    }
+    if (famc[k]) L.push(`1 FAMC @${famc[k]}@`);
+    if (fams[k]) L.push(`1 FAMS @${fams[k]}@`);
+    L.push(`1 NOTE Источник: слова владельца древа, 28.12.2026 (документальное подтверждение отсутствует).`);
+  });
+  FAMILIES.forEach(f=>{
+    L.push(`0 @${f.id}@ FAM`);
+    if (f.husb) L.push(`1 HUSB ${idMap[f.husb]}`);
+    if (f.wife) L.push(`1 WIFE ${idMap[f.wife]}`);
+    f.chil.forEach(c=>L.push(`1 CHIL ${idMap[c]}`));
+  });
+  L.push('0 TRLR');
+  return L.join('\r\n') + '\r\n';
+}
+function downloadGedcom(){
+  const blob = new Blob([buildGedcom()], {type:'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'kuznetsov-family.ged';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1500);
+}
+const gedBtn = document.getElementById('gedBtn');
+if (gedBtn) gedBtn.addEventListener('click', downloadGedcom);
+
+buildFan();
+buildTree();
+buildPeople();
+buildGuesses();
+buildDocs();
+buildZags();
+buildTimeline();
+</script>
+</body>
+</html>
